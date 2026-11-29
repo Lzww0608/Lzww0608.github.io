@@ -83,6 +83,14 @@ export function isClickableReadingSpan(text: string): boolean {
   return /[。？！]/u.test(text);
 }
 
+// Preserve legacy full-stop units and recognize exact question/exclamation tail
+// clicks. Arbitrary substrings and ranges crossing units remain invalid.
+export function isSentenceTranslationSpan(original: string, start: number, end: number): boolean {
+  if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start < 0 || end <= start) return false;
+  const exact = (span: SentenceSpan) => span.start === start && span.end === end;
+  return splitPeriodSpans(original).some(exact) || splitReadingSpans(original).some(exact);
+}
+
 export function matchesTailSentenceRanges(ranges: PeriodSentenceAlignment[], original: string, translation: string): boolean {
   const tail = splitPeriodSpans(original).at(-1);
   if (!tail || tail.text.includes('。') || !/[？！]/u.test(tail.text)) return false;

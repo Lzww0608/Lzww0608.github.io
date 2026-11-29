@@ -4,6 +4,35 @@
   "scope": "current-archive",
   "events": [
     {
+      "id": "wang-yan-former-shu-zheng-prince-november",
+      "title": "本纪记封郑王",
+      "summary": "武成三年封王名单中列宗衍为郑王，同时宗杰亦列郑王；保本书字样，不静改为他号。",
+      "sourceDate": "武成三年十一月庚戌",
+      "evidence": [
+        {
+          "chapterId": "shiguochunqiu-v036",
+          "paragraphId": "shiguochunqiu-v036-p6",
+          "originalRevision": 1,
+          "originalSha256": "e50eef8723f5d78366017e227a47a75bf8a900c3d669be00ace21b701c3056f3",
+          "excerpt": "武成三年春三月"
+        },
+        {
+          "chapterId": "shiguochunqiu-v036",
+          "paragraphId": "shiguochunqiu-v036-p6",
+          "originalRevision": 1,
+          "originalSha256": "e50eef8723f5d78366017e227a47a75bf8a900c3d669be00ace21b701c3056f3",
+          "excerpt": "庚戌，封從子宗鐬爲昌王，族子宗壽爲嘉王，假子宗範爲夔王，宗翰爲集王；諸皇子宗仁爲晉王，宗輅爲雅王，宗紀爲褒王，宗智爲榮王，宗澤爲興王，宗鼎爲彭王，宗傑爲鄭王，宗衍所爲鄭王，追封族子宗裕爲通王。"
+        }
+      ],
+      "year": 910,
+      "precision": "day",
+      "phase": "early",
+      "sortOrder": 26,
+      "notes": [
+        "庚戌只作这一组封王原记日，不给各人生年。"
+      ]
+    },
+    {
       "id": "wang-yan-former-shu-heir",
       "year": 913,
       "sourceDate": "永平三年太子元膺败亡后",
@@ -63,7 +92,58 @@
               "excerpt": "後主之得爲太子也，文扆實挾順聖太后之寵，諷格贊成其事，由是順聖太后内德之，而格亦附會爲奸。"
             }
           ]
+        },
+        {
+          "label": "本纪记徐贤妃等合谋立储",
+          "sourceDate": "永平三年冬十月甲午",
+          "summary": "本纪记徐贤妃与飞龙使唐文扆、张格合谋，随后甲午立宗衍为皇太子；宗𧗠与宗衍在此连续语境对应，原字分别保留，不设全局别名。",
+          "evidence": [
+            {
+              "chapterId": "shiguochunqiu-v036",
+              "paragraphId": "shiguochunqiu-v036-p7",
+              "originalRevision": 1,
+              "originalSha256": "6df78da5001cb31b5f0c3cb9cf6a0d95a28ad84283221857e4b4077595282a65",
+              "excerpt": "永平三年春正月"
+            },
+            {
+              "chapterId": "shiguochunqiu-v036",
+              "paragraphId": "shiguochunqiu-v036-p7",
+              "originalRevision": 1,
+              "originalSha256": "6df78da5001cb31b5f0c3cb9cf6a0d95a28ad84283221857e4b4077595282a65",
+              "excerpt": "冬十月，潘炕請立太子。賢妃徐氏及飛龍使唐文扆、宰相張格合謀立鄭王宗𧗠。甲午，立宗衍爲皇太子。"
+            }
+          ],
+          "year": 913
         }
+      ]
+    },
+    {
+      "id": "wang-yan-former-shu-six-armies-chongxun-office",
+      "title": "判六军，开崇勋府",
+      "summary": "宗衍立储后的本纪记皇太子判六军、开崇勋府，注存蜀梼杌崇贤府异名，后改天策府。",
+      "sourceDate": "永平四年春正月丙子，干支不合，未定确日",
+      "evidence": [
+        {
+          "chapterId": "shiguochunqiu-v036",
+          "paragraphId": "shiguochunqiu-v036-p7",
+          "originalRevision": 1,
+          "originalSha256": "6df78da5001cb31b5f0c3cb9cf6a0d95a28ad84283221857e4b4077595282a65",
+          "excerpt": "甲午，立宗衍爲皇太子。"
+        },
+        {
+          "chapterId": "shiguochunqiu-v036",
+          "paragraphId": "shiguochunqiu-v036-p8",
+          "originalRevision": 1,
+          "originalSha256": "a6b6205964a32ed2899ba9d2d1492b47dd7d95633ca64a858963fde92c7ebb18",
+          "excerpt": "永平四年春正月丙子，命皇太子判六軍，開崇勳府，〈《蜀檮杌》作崇賢府，今從《通鑑》。〉置僚屬，後更名天策府。"
+        }
+      ],
+      "year": 914,
+      "precision": "month",
+      "phase": "early",
+      "sortOrder": 27,
+      "notes": [
+        "丙子在所记正月无匹配，不补确日；后更名没有给独立改名日。"
       ]
     },
     {
@@ -1996,6 +2076,46 @@
         "start": 918,
         "end": 925
       }
+    },
+    {
+      "id": "wang-yan-former-shu-jinzhou-quan-shilang-campaign",
+      "title": "遣桑宏志讨金州，后受俘释放",
+      "summary": "本纪记乾德元年十二月削王宗朗官爵、复姓名全师朗并命桑宏志讨之；次年正月克金州、献成都，王衍释放。卷42作桑宏志功最，未记释放。",
+      "sourceDate": "乾德元年十二月起、二年正月戊辰克金州；西历919—920外界",
+      "evidence": [
+        {
+          "chapterId": "shiguochunqiu-v042",
+          "paragraphId": "shiguochunqiu-v042-p8",
+          "originalRevision": 1,
+          "originalSha256": "0996db7c985ebf22d547e6688ac898e7a83cb8fb877d75a399b21d580521ea6f",
+          "excerpt": "金州全師朗有罪，後主令宏志率兵討之，已而城破，執師朗以獻。金州之役，以宏志功爲最。"
+        },
+        {
+          "chapterId": "shiguochunqiu-v037",
+          "paragraphId": "shiguochunqiu-v037-p3",
+          "originalRevision": 1,
+          "originalSha256": "134ef7c9b024848dd4b9ec88a3a6505c08170e5998f4bf0905ae239d2ef3d7ad",
+          "excerpt": "冬十二月，雄武節度使兼中書令王宗朗有罪，削奪官爵，復其姓名曰全師朗，命武定節度使兼中書令桑宏志討之。"
+        },
+        {
+          "chapterId": "shiguochunqiu-v037",
+          "paragraphId": "shiguochunqiu-v037-p3",
+          "originalRevision": 1,
+          "originalSha256": "134ef7c9b024848dd4b9ec88a3a6505c08170e5998f4bf0905ae239d2ef3d7ad",
+          "excerpt": "乾德二年春正月戊辰，桑宏志克金州，執全師朗獻于成都，帝釋之。"
+        }
+      ],
+      "year": null,
+      "precision": "range",
+      "phase": "uncertain",
+      "sortOrder": 28,
+      "yearRange": {
+        "start": 919,
+        "end": 920
+      },
+      "notes": [
+        "起征月份跨西历920，不能只标919；受俘释放不证明与克城同日。"
+      ]
     }
   ]
 }

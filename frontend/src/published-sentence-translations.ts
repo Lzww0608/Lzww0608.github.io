@@ -1,4 +1,4 @@
-import { splitPeriodSpans, textSha256 } from './sentence-alignment.ts';
+import { isSentenceTranslationSpan, textSha256 } from './sentence-alignment.ts';
 import type { PublishedSentenceReference } from './sentence-alignment.ts';
 import type { ChapterParagraph } from './types.ts';
 
@@ -57,7 +57,6 @@ export async function currentPublishedSentenceTranslations(document: PublishedSe
   paragraph: ChapterParagraph, expected: readonly PublishedSentenceReference[]): Promise<PublishedSentenceTranslation[]> {
   if (!paragraph.translation) return [];
   const [originalHash, parentHash] = await Promise.all([textSha256(paragraph.original), textSha256(paragraph.translation.text)]);
-  const periods = splitPeriodSpans(paragraph.original);
   const checked = await Promise.all(document.entries.map(async entry => {
     const binding = expected.find(ref => ref.id === entry.id);
     return !!binding && binding.version === entry.version && binding.textSha256 === entry.textSha256
@@ -67,5 +66,5 @@ export async function currentPublishedSentenceTranslations(document: PublishedSe
     && entry.originalRevision === paragraph.revision && entry.originalSha256 === originalHash
     && entry.parentTranslationId === paragraph.translation!.id && entry.parentTranslationVersion === paragraph.translation!.version
     && entry.parentTranslationSha256 === parentHash
-    && periods.some(period => period.start === entry.originalStart && period.end === entry.originalEnd));
+    && isSentenceTranslationSpan(paragraph.original, entry.originalStart, entry.originalEnd));
 }

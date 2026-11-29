@@ -913,6 +913,12 @@ SOURCE_HEADER_REGISTRATIONS['shiguochunqiu-v035'] = {
 SOURCE_HEADER_NAVIGATION['shiguochunqiu-v035'] = ['←', '卷三十四‧南唐二十', '卷三十六五‧前蜀二', '→']
 
 
+# Exact additional fixed pages; existing source policies remain unchanged.
+SOURCE_HEADER_REGISTRATIONS['shiguochunqiu-v036'] = {'id': 'shiguochunqiu-v036', 'bookId': 'shiguochunqiu', 'volume': 36, 'title': '卷 36 · 前蜀高祖本纪下', 'page': '十國春秋/卷036', 'fixedRevisionId': 2542150, 'pageid': 177958, 'htmlSha256': 'da64d04789ce5cd50ca5d781f3e743aacdf0f1afc41dd70b66d2922149477e74', 'policy': {'kind': 'wikisource-bibliographic-center-v2', 'headerTitle': '十國春秋 卷三十六‧前蜀二 高袓本紀下', 'headerAuthor': '作者：吳任臣\u3000清'}}
+SOURCE_HEADER_NAVIGATION['shiguochunqiu-v036'] = ['←', '卷三十五‧前蜀一', '卷三十七‧前蜀三', '→']
+SOURCE_HEADER_REGISTRATIONS['shiguochunqiu-v042'] = {'id': 'shiguochunqiu-v042', 'bookId': 'shiguochunqiu', 'volume': 42, 'title': '卷 42 · 前蜀列传八', 'page': '十國春秋/卷042', 'fixedRevisionId': 2440168, 'pageid': 1095348, 'htmlSha256': '4bb2fa27391a2128e0ddeddd011982795fb79110957d3fb30525dd1dbaba875a', 'policy': {'kind': 'wikisource-bibliographic-center-v2', 'headerTitle': '十國春秋 卷四十二‧前蜀八 列傳', 'headerAuthor': '作者：吳任臣\u3000清'}}
+SOURCE_HEADER_NAVIGATION['shiguochunqiu-v042'] = ['←', '卷四十一‧前蜀七', '卷四十三‧前蜀九', '→']
+
 def source_header_registration(payload):
     parsed = payload.get('response', {}).get('parse', {})
     matches = [record for record in SOURCE_HEADER_REGISTRATIONS.values()
@@ -1020,7 +1026,7 @@ def source_modern_header_details(payload, policy):
 
 
 def source_bibliographic_header_details(payload, policy):
-    if (source_header_registration(payload)['id'] != 'shiguochunqiu-v044'
+    if (source_header_registration(payload)['id'] not in {'shiguochunqiu-v044', 'shiguochunqiu-v042'}
             or selected_source_header(payload) != policy):
         raise ValueError('Bibliographic title requires its fixed source rendering')
 
@@ -1054,7 +1060,7 @@ def source_bibliographic_header_details(payload, policy):
             or not re.search(r'(?:^|;)\s*width\s*:\s*50%\s*(?:;|$)', cells[2].attrs.get('style', ''))
             or normalize(text(cells[2])).split('\n') != [policy['headerTitle'], policy['headerAuthor']]):
         raise ValueError('Selected bibliographic title or author changed')
-    if [normalize(text(n)) for n in cells[:2] + cells[3:]] != SOURCE_HEADER_NAVIGATION['shiguochunqiu-v044']:
+    if [normalize(text(n)) for n in cells[:2] + cells[3:]] != SOURCE_HEADER_NAVIGATION[source_header_registration(payload)['id']]:
         raise ValueError('Selected bibliographic navigation changed')
     if normalize(text(tables[1])):
         raise ValueError('Unselected bibliographic secondary header content')
@@ -1068,7 +1074,7 @@ def source_bibliographic_header_details(payload, policy):
 
 
 def source_bibliographic_chrome_header_details(payload, policy):
-    if (source_header_registration(payload)['id'] != 'shiguochunqiu-v035'
+    if (source_header_registration(payload)['id'] not in {'shiguochunqiu-v035', 'shiguochunqiu-v036'}
             or selected_source_header(payload) != policy):
         raise ValueError('Bibliographic chrome title requires its fixed source rendering')
 
@@ -1104,7 +1110,7 @@ def source_bibliographic_chrome_header_details(payload, policy):
             or not re.search(r'(?:^|;)\s*width\s*:\s*50%\s*(?:;|$)', cells[2].attrs.get('style', ''))
             or normalize(text(cells[2])).split('\n') != [policy['headerTitle'], policy['headerAuthor']]):
         raise ValueError('Selected bibliographic title or author changed')
-    if [normalize(text(node)) for node in cells[:2] + cells[3:]] != SOURCE_HEADER_NAVIGATION['shiguochunqiu-v035']:
+    if [normalize(text(node)) for node in cells[:2] + cells[3:]] != SOURCE_HEADER_NAVIGATION[source_header_registration(payload)['id']]:
         raise ValueError('Selected bibliographic navigation changed')
     sisters = [node for node in walk(document) if node.attrs.get('id') == 'plainSister']
     if (len(sisters) != 1 or sisters[0].tag != 'ul'
@@ -1133,9 +1139,9 @@ def source_header_details(payload):
     registration = source_header_registration(payload)
     if registration['id'] == 'nanshi-v003':
         return source_modern_header_details(payload, policy)
-    if registration['id'] == 'shiguochunqiu-v044':
+    if registration['id'] in {'shiguochunqiu-v044', 'shiguochunqiu-v042'}:
         return source_bibliographic_header_details(payload, policy)
-    if registration['id'] == 'shiguochunqiu-v035':
+    if registration['id'] in {'shiguochunqiu-v035', 'shiguochunqiu-v036'}:
         return source_bibliographic_chrome_header_details(payload, policy)
 
     def walk(node):
@@ -1700,6 +1706,12 @@ for _h131_spec in SPECS:
     if _h131_spec['id'] in _H131_TIAN_LINGZI_CHAPTERS:
         _h131_spec['subjects'] = list(dict.fromkeys([*_h131_spec['subjects'], 'former-shu-tian-lingzi']))
 next(book for book in BOOKS if book['id'] == 'shiguochunqiu')['description'] += ' 另收卷35前蜀高祖本纪上，完整保留卷题、作者题署、本纪及夹注；父页修订2542146与已存渲染文本固定，子页和模板修订未逐一固定。'
+
+
+# Source-bound former-Shu annals and biographies; automatic name scopes stay closed.
+SPECS.append(json.loads('{"id":"shiguochunqiu-v036","bookId":"shiguochunqiu","volume":36,"position":36,"title":"卷 36 · 前蜀高祖本纪下","page":"十國春秋/卷036","subjects":["wang-chongshi","liu-zhijun","former-shu-tang-daoxi","zhu-wen","zhu-yougui","liu-xun","wang-yan-former-shu","former-shu-song-guangsi","former-shu-tian-lingzi","zhu-youzhen","former-shu-tang-wenyi","gao-jixing","former-shu-pan-zaiying","wang-jian-former-shu","former-shu-wang-jian-zhou","former-shu-wang-jian-zhang","former-shu-wang-jian-xu-shunsheng","former-shu-wang-jian-xu-yisheng","former-shu-puci-princess"],"sourceLocalSubjectsOnly":true,"fixedRevisionId":2542150,"minimumCharacters":13667,"minimumBlocks":12,"sourceHeader":{"kind":"wikisource-bibliographic-center-v2","headerTitle":"十國春秋 卷三十六‧前蜀二 高袓本紀下","headerAuthor":"作者：吳任臣\u3000清"}}'))
+SPECS.append(json.loads('{"id":"shiguochunqiu-v042","bookId":"shiguochunqiu","volume":42,"position":42,"title":"卷 42 · 前蜀列传八","page":"十國春秋/卷042","subjects":["zhu-wen","liu-han","kang-huaiying","liu-xun","wang-chongshi","liu-zhijun","huo-yanwei","former-shu-tang-wenyi","fu-daozhao","former-shu-yan-zunmei","wang-jian-former-shu","wang-yan-former-shu","former-shu-tian-lingzi"],"sourceLocalSubjectsOnly":true,"fixedRevisionId":2440168,"minimumCharacters":6312,"minimumBlocks":37,"sourceHeader":{"kind":"wikisource-bibliographic-center-v2","headerTitle":"十國春秋 卷四十二‧前蜀八 列傳","headerAuthor":"作者：吳任臣\u3000清"}}'))
+next(book for book in BOOKS if book['id'] == 'shiguochunqiu')['description'] += ' 另收卷36前蜀高祖本纪下和卷42前蜀列传八，完整保存卷题、作者题署、本纪、列传、夹注、诗文与史论；父页修订分别固定为2542150、2440168，所引子页与模板未逐一固定。原文疑字与各书分歧分别保留。'
 
 
 def main():

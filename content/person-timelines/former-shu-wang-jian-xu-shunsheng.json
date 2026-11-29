@@ -92,6 +92,28 @@
               "excerpt": "時後主封鄭王，年最幼，而順聖太后爲賢妃，有寵，陰令飛龍使唐文扆以金百鎰貽格，諷格請立鄭王爲皇太子。"
             }
           ]
+        },
+        {
+          "label": "本纪记徐贤妃等合谋立储",
+          "sourceDate": "永平三年冬十月甲午",
+          "summary": "本纪记徐贤妃与飞龙使唐文扆、张格合谋，随后甲午立宗衍为皇太子；宗𧗠与宗衍在此连续语境对应，原字分别保留，不设全局别名。",
+          "evidence": [
+            {
+              "chapterId": "shiguochunqiu-v036",
+              "paragraphId": "shiguochunqiu-v036-p7",
+              "originalRevision": 1,
+              "originalSha256": "6df78da5001cb31b5f0c3cb9cf6a0d95a28ad84283221857e4b4077595282a65",
+              "excerpt": "永平三年春正月"
+            },
+            {
+              "chapterId": "shiguochunqiu-v036",
+              "paragraphId": "shiguochunqiu-v036-p7",
+              "originalRevision": 1,
+              "originalSha256": "6df78da5001cb31b5f0c3cb9cf6a0d95a28ad84283221857e4b4077595282a65",
+              "excerpt": "冬十月，潘炕請立太子。賢妃徐氏及飛龍使唐文扆、宰相張格合謀立鄭王宗𧗠。甲午，立宗衍爲皇太子。"
+            }
+          ],
+          "year": 913
         }
       ]
     },
@@ -407,7 +429,31 @@
           "excerpt": "光天元年六月，建卒，年七十二。建晚年多內寵，賢妃徐氏與妹淑妃，皆以色進，專房用事，交結宦者唐文扆等干與外政。建年老昏耄，文扆判六軍，事無大小，皆決文扆。及建疾，以兵入宿衞，謀盡去建故將。故將聞建疾，皆不得入見，久之，宗弼等排闥入，言文扆欲為變，乃殺之。建因以老將大臣多許昌故人，必不為太子用，思擇人未得而疾亟，乃以宦者宋光嗣為樞密使判六軍而建卒。太子立，去「宗」名衍。"
         }
       ],
-      "notes": []
+      "notes": [],
+      "variants": [
+        {
+          "label": "本纪记十月为贤妃",
+          "sourceDate": "武成元年冬十月",
+          "summary": "本纪在同次后宫晋号中记徐氏为贤妃、其妹为德妃；姐妹关系依后妃主传局部对应，不以裸徐氏认全书。",
+          "evidence": [
+            {
+              "chapterId": "shiguochunqiu-v036",
+              "paragraphId": "shiguochunqiu-v036-p4",
+              "originalRevision": 1,
+              "originalSha256": "c5a61104629d5b1a831f97b128de9b4d5801db8a743156fba71a4ca3c6fbbef4",
+              "excerpt": "武成元年春正月癸酉朔"
+            },
+            {
+              "chapterId": "shiguochunqiu-v036",
+              "paragraphId": "shiguochunqiu-v036-p4",
+              "originalRevision": 1,
+              "originalSha256": "c5a61104629d5b1a831f97b128de9b4d5801db8a743156fba71a4ca3c6fbbef4",
+              "excerpt": "冬十月，立後官張氏爲貴妃，徐氏爲賢妃，其妹爲德妃。"
+            }
+          ],
+          "year": 908
+        }
+      ]
     },
     {
       "id": "former-shu-wang-jian-xu-shunsheng-xu-mother-zhangge-support",
@@ -436,6 +482,29 @@
       ],
       "notes": [
         "去之不扩大解释为已经实施的杀人或救死。"
+      ],
+      "variants": [
+        {
+          "label": "本纪记贤妃为张格内主",
+          "sourceDate": "光天元年正月段内的回叙，本事未独年月",
+          "summary": "王建听太子嬉游而厌张格，贤妃在内支持张格，故未能去之。其后毒饼说另有一曰与引书质疑，不据此建立确定弑害关系。",
+          "evidence": [
+            {
+              "chapterId": "shiguochunqiu-v036",
+              "paragraphId": "shiguochunqiu-v036-p11",
+              "originalRevision": 1,
+              "originalSha256": "d66d6fe9eb4df40f5c8b8d2b37e32821865e0b43f2673055f3ba5b29482bee19",
+              "excerpt": "光天元年春正月，乙亥朔"
+            },
+            {
+              "chapterId": "shiguochunqiu-v036",
+              "paragraphId": "shiguochunqiu-v036-p11",
+              "originalRevision": 1,
+              "originalSha256": "d66d6fe9eb4df40f5c8b8d2b37e32821865e0b43f2673055f3ba5b29482bee19",
+              "excerpt": "皇太子宗衍嗜酒色遊戲，帝嘗自夾城過，聞太子與諸王鬬鸚擊毬喧呼之聲，歎曰：「吾百戰以立基業，此輩其能守乎！」由是惡張格，而賢妃爲之內主，竟不能去。"
+            }
+          ]
+        }
       ]
     },
     {

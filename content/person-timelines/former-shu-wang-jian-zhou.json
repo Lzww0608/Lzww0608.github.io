@@ -130,6 +130,28 @@
           "notes": [
             "不据这处未定身份给周氏添加本卷直接人物记载，也不补宗范父亲姓名。"
           ]
+        },
+        {
+          "label": "本纪记八月册后",
+          "sourceDate": "武成元年八月丙子，干支与该月不合，未定确日",
+          "summary": "卷36记八月册皇后周氏；月份在西历908年，丙子在该月没有匹配，不自行改原日或补确定日期。",
+          "evidence": [
+            {
+              "chapterId": "shiguochunqiu-v036",
+              "paragraphId": "shiguochunqiu-v036-p4",
+              "originalRevision": 1,
+              "originalSha256": "c5a61104629d5b1a831f97b128de9b4d5801db8a743156fba71a4ca3c6fbbef4",
+              "excerpt": "武成元年春正月癸酉朔"
+            },
+            {
+              "chapterId": "shiguochunqiu-v036",
+              "paragraphId": "shiguochunqiu-v036-p4",
+              "originalRevision": 1,
+              "originalSha256": "c5a61104629d5b1a831f97b128de9b4d5801db8a743156fba71a4ca3c6fbbef4",
+              "excerpt": "八月丙子，册立皇后周氏。"
+            }
+          ],
+          "year": 908
         }
       ]
     },
@@ -157,6 +179,30 @@
       ],
       "notes": [
         "原文仍为永平初，911—916仅取全号外界，不谓初年延续六年，也不确定为元年。"
+      ],
+      "variants": [
+        {
+          "label": "本纪记十二月加号昭圣",
+          "sourceDate": "永平元年十二月丁巳",
+          "summary": "本纪在王建回成都、群臣加尊号之后，记加皇后尊号昭圣。丁巳尚在西历911年；不把整个十二月一律写成912。",
+          "evidence": [
+            {
+              "chapterId": "shiguochunqiu-v036",
+              "paragraphId": "shiguochunqiu-v036-p6",
+              "originalRevision": 1,
+              "originalSha256": "e50eef8723f5d78366017e227a47a75bf8a900c3d669be00ace21b701c3056f3",
+              "excerpt": "永平元年春正月丙戌朔，日食。"
+            },
+            {
+              "chapterId": "shiguochunqiu-v036",
+              "paragraphId": "shiguochunqiu-v036-p6",
+              "originalRevision": 1,
+              "originalSha256": "e50eef8723f5d78366017e227a47a75bf8a900c3d669be00ace21b701c3056f3",
+              "excerpt": "十二月丁巳，帝至成都，羣臣加上尊號日英武睿聖光孝皇帝，加皇后尊號曰昭聖皇后。"
+            }
+          ],
+          "year": 911
+        }
       ]
     },
     {

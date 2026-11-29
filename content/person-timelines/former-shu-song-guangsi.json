@@ -67,6 +67,27 @@
               "excerpt": "蜀主之女普慈公主嫁岐王從子秦州節度使繼崇，公主遣宦者宋光嗣以絹書遣蜀主，言繼崇驕矜嗜酒，求歸成都，蜀主召公主歸寧。辛亥，公主至成都，蜀主留之，以宋光嗣為閣門南院使。岐王怒，始與蜀絕。光嗣，福州人也。"
             }
           ]
+        },
+        {
+          "label": "本纪只记持绢书，不记本次授职",
+          "sourceDate": "永平元年正月抵达叙次以前的持绢书，持书年月未独载",
+          "summary": "卷36明言公主遣宦者宋光嗣持绢书；留之不遣的语法对象为公主。本段没有记宋获阁门南院使，不把别传任职移入本纪。",
+          "evidence": [
+            {
+              "chapterId": "shiguochunqiu-v036",
+              "paragraphId": "shiguochunqiu-v036-p6",
+              "originalRevision": 1,
+              "originalSha256": "e50eef8723f5d78366017e227a47a75bf8a900c3d669be00ace21b701c3056f3",
+              "excerpt": "永平元年春正月丙戌朔，日食。"
+            },
+            {
+              "chapterId": "shiguochunqiu-v036",
+              "paragraphId": "shiguochunqiu-v036-p6",
+              "originalRevision": 1,
+              "originalSha256": "e50eef8723f5d78366017e227a47a75bf8a900c3d669be00ace21b701c3056f3",
+              "excerpt": "初，帝女普慈公主嫁岐王從子秦州節度使李繼崇，已而遣宦者宋光嗣以絹書言：「繼崇驕矜嗜酒，醉害賢良，民心思亂，願歸侍省，免死危邦。」帝亟召公主歸寧。辛亥，公主至成都，帝留之不遣，始與岐絕。"
+            }
+          ]
         }
       ]
     },
@@ -104,6 +125,23 @@
       ],
       "notes": [
         "两人的受委范围分别说明，不将财政、任官和刑狱一并归宋光嗣，也不写成亲自率军出征。"
+      ],
+      "variants": [
+        {
+          "label": "本纪记军旅与财赋分委",
+          "sourceDate": "光天元年五月丙申",
+          "summary": "本纪记军旅悉委宣徽南院使宋光嗣，中外财赋、除授与刑狱案牍另委庾凝绩；两人职权不合为宋总管全部政务。",
+          "evidence": [
+            {
+              "chapterId": "shiguochunqiu-v036",
+              "paragraphId": "shiguochunqiu-v036-p11",
+              "originalRevision": 1,
+              "originalSha256": "d66d6fe9eb4df40f5c8b8d2b37e32821865e0b43f2673055f3ba5b29482bee19",
+              "excerpt": "丙申，韶中外財賦、中書除授、諸司刑獄案牘，悉委庾凝績處分；都城及行營軍旅之事，委宣徽南院使宋光嗣主之。"
+            }
+          ],
+          "year": 918
+        }
       ]
     },
     {
@@ -176,6 +214,21 @@
               "excerpt": "後主踐阼，卽以光嗣判六軍諸衛事。"
             }
           ]
+        },
+        {
+          "label": "本纪辅政名单及史家解释",
+          "sourceDate": "光天元年五月辛丑",
+          "summary": "本纪任宋光嗣内枢密使，与宗弼、宗瑶、宗绾、宗燮受遗诏；别传宗夔字样不覆盖。本段自是宦者始用事为枢密任用转折的史家叙法，不断言此前蜀无宦官用事。",
+          "evidence": [
+            {
+              "chapterId": "shiguochunqiu-v036",
+              "paragraphId": "shiguochunqiu-v036-p11",
+              "originalRevision": 1,
+              "originalSha256": "d66d6fe9eb4df40f5c8b8d2b37e32821865e0b43f2673055f3ba5b29482bee19",
+              "excerpt": "辛丑，以宋光嗣爲內樞密使，與兼中書令王宗弼、宗瑤、宗綰、宗燮並受遺詔輔政。初，帝因唐制置樞密使，專用士人，及文扆得罪，帝以諸將多許州故人，恐不爲幼主用，故以光嗣代之，自是宦者始用事。"
+            }
+          ],
+          "year": 918
         }
       ]
     },

@@ -2,7 +2,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { loadLibrary } from './library.mjs';
 import { loadPublishedChapters } from './translations.mjs';
-import { splitPeriodSpans } from '../frontend/src/sentence-alignment.ts';
+import { isSentenceTranslationSpan } from '../frontend/src/sentence-alignment.ts';
 
 export const sentenceTranslationsRoot = new URL('./published-sentence-translations/', import.meta.url);
 export const sentenceTextHash = text => createHash('sha256').update(text, 'utf8').digest('hex');
@@ -15,7 +15,7 @@ export function validatePublishedSentenceTranslations(document, chapters = loadP
   const seen = new Set(), spans = new Set();
   for (const entry of document.entries) {
     const paragraph = chapter.paragraphs.find(p => p.id === entry.paragraphId);
-    const original = paragraph && splitPeriodSpans(paragraph.original).find(s => s.start === entry.originalStart && s.end === entry.originalEnd);
+    const original = paragraph && isSentenceTranslationSpan(paragraph.original, entry.originalStart, entry.originalEnd);
     const key = `${entry.paragraphId}/${entry.originalStart}/${entry.originalEnd}`;
     requireValue(typeof entry.id === 'string' && /^sentence-[a-z0-9-]+$/.test(entry.id) && !seen.has(entry.id) && !spans.has(key), 'identity');
     requireValue(paragraph?.translation && original && entry.originalRevision === paragraph.revision
