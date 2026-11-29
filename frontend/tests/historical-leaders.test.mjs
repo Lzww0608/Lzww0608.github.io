@@ -75,7 +75,7 @@ test('Li Keyong becomes a canonical graph node while existing facts update both 
 
 test('Li Keyong has attributed complete main readings in both histories without changing their subjects', () => {
   const chapters = new Map(loadLibrary().chapters.map(chapter => [chapter.id, chapter]));
-  assert.deepEqual(keyong.readingStarts, { old: 'old-v025', new: 'new-v04' });
+  assert.deepEqual(keyong.readingStarts, { old: 'old-v025', new: 'new-v04', shiguochunqiu: 'shiguochunqiu-v035' });
   assert.ok(keyong.sources.some(source => source.url.endsWith('/卷25')));
   assert.ok(keyong.sources.some(source => source.url.endsWith('/卷26')));
   const birth = chapters.get('old-v025');

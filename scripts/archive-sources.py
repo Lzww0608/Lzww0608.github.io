@@ -899,6 +899,19 @@ SOURCE_HEADER_NAVIGATION = {
 
 SOURCE_HEADER_NAVIGATION['shiguochunqiu-v044'] = ['←', '卷四十三‧前蜀九', '卷四十五‧前蜀十一', '→']
 
+SOURCE_HEADER_REGISTRATIONS['shiguochunqiu-v035'] = {
+    'id': 'shiguochunqiu-v035', 'bookId': 'shiguochunqiu', 'volume': 35,
+    'title': '卷 35 · 前蜀高祖本纪上', 'page': '十國春秋/卷035',
+    'fixedRevisionId': 2542146, 'pageid': 177490,
+    'htmlSha256': '6bace95252818fbadbaa9bd5662cda002d5546582ba756d5c3b8ab30f5f05799',
+    'policy': {'kind': 'wikisource-bibliographic-center-v2',
+               'headerTitle': '十國春秋 卷035‧前蜀一 高袓本紀上',
+               'headerAuthor': '作者：吳任臣　清'},
+}
+# The next-volume link has this typo in the pinned page navigation; it is not
+# historical body text and is never silently repaired into an original block.
+SOURCE_HEADER_NAVIGATION['shiguochunqiu-v035'] = ['←', '卷三十四‧南唐二十', '卷三十六五‧前蜀二', '→']
+
 
 def source_header_registration(payload):
     parsed = payload.get('response', {}).get('parse', {})
@@ -1054,6 +1067,65 @@ def source_bibliographic_header_details(payload, policy):
                 body=body)
 
 
+def source_bibliographic_chrome_header_details(payload, policy):
+    if (source_header_registration(payload)['id'] != 'shiguochunqiu-v035'
+            or selected_source_header(payload) != policy):
+        raise ValueError('Bibliographic chrome title requires its fixed source rendering')
+
+    def walk(node):
+        yield node
+        for child in node.children:
+            if isinstance(child, Node):
+                yield from walk(child)
+
+    def text(node):
+        if node.attrs.get('id') == 'plainSister':
+            return ''
+        if node.tag in ('img', 'script', 'style'):
+            raise ValueError('Unexpected element in substantive bibliographic title')
+        if node.tag == 'br':
+            return '\n'
+        return ''.join(text(child) if isinstance(child, Node) else child
+                       for child in node.children)
+
+    def normalize(value):
+        return re.sub(r' *\n *', '\n', re.sub(r'[\t\r\f\v ]+', ' ', value)).strip()
+
+    html = payload['response']['parse']['text']['*']
+    document = Document(html).root
+    headers = [node for node in walk(document) if node.attrs.get('id') == 'headerContainer']
+    if len(headers) != 1 or headers[0].tag != 'div':
+        raise ValueError('Selected bibliographic header container changed')
+    tables = [node for node in walk(headers[0]) if node.tag == 'table']
+    if len(tables) != 2:
+        raise ValueError('Selected bibliographic header tables changed')
+    cells = [node for node in walk(tables[0]) if node.tag == 'td']
+    if (len(cells) != 5
+            or not re.search(r'(?:^|;)\s*width\s*:\s*50%\s*(?:;|$)', cells[2].attrs.get('style', ''))
+            or normalize(text(cells[2])).split('\n') != [policy['headerTitle'], policy['headerAuthor']]):
+        raise ValueError('Selected bibliographic title or author changed')
+    if [normalize(text(node)) for node in cells[:2] + cells[3:]] != SOURCE_HEADER_NAVIGATION['shiguochunqiu-v035']:
+        raise ValueError('Selected bibliographic navigation changed')
+    sisters = [node for node in walk(document) if node.attrs.get('id') == 'plainSister']
+    if (len(sisters) != 1 or sisters[0].tag != 'ul'
+            or sisters[0] not in list(walk(tables[1]))
+            or normalize(sisters[0].text()) != '姊妹计划: 数据项'
+            or normalize(text(tables[1]))):
+        raise ValueError('Unselected bibliographic secondary header content')
+    icons = [node for node in walk(sisters[0]) if node.tag == 'img']
+    if (len(icons) != 1 or icons[0].attrs.get('alt') != '姊妹计划'
+            or icons[0].attrs.get('width') != '18' or icons[0].attrs.get('height') != '18'
+            or '/Wikimedia-logo.svg/' not in icons[0].attrs.get('src', '')):
+        raise ValueError('Selected sister-project chrome image changed')
+    if any(node.tag == 'img' and node is not icons[0] for node in walk(document)):
+        raise ValueError('Unselected image in retained bibliographic source body')
+    body = extract(html, with_tags=True)
+    if any(tag == 'td' for _, tag in body):
+        raise ValueError('Selected bibliographic title overlaps default source body')
+    return dict(blocks=[(policy['headerTitle'], 'h1'), (policy['headerAuthor'], 'p')] + body,
+                body=body)
+
+
 def source_header_details(payload):
     policy = selected_source_header(payload)
     if policy is None:
@@ -1063,6 +1135,8 @@ def source_header_details(payload):
         return source_modern_header_details(payload, policy)
     if registration['id'] == 'shiguochunqiu-v044':
         return source_bibliographic_header_details(payload, policy)
+    if registration['id'] == 'shiguochunqiu-v035':
+        return source_bibliographic_chrome_header_details(payload, policy)
 
     def walk(node):
         yield node
@@ -1605,6 +1679,27 @@ SPECS.append({'id': 'shiguochunqiu-v044', 'bookId': 'shiguochunqiu', 'volume': 4
 
 # Keep the reproducible source catalog in step with the archived SG44 volume.
 next(book for book in BOOKS if book['id'] == 'shiguochunqiu')['description'] += ' 另收卷 44 的前蜀文艺人物列传，完整保存正文、夹注、诗词与史论；该卷另保存来源页面卷题和作者题署。父页修订2440126及已存渲染文本固定，所引子页与模板修订未逐一固定，未识别字依原页保留。'
+
+
+SPECS.append({
+    'id': 'shiguochunqiu-v035', 'bookId': 'shiguochunqiu', 'volume': 35,
+    'position': 35, 'title': '卷 35 · 前蜀高祖本纪上', 'page': '十國春秋/卷035',
+    'subjects': ['former-shu-tian-lingzi', 'wang-jian-former-shu', 'zhu-wen',
+                 'li-keyong', 'yang-wo', 'former-shu-yan-zunmei',
+                 'former-shu-tang-daoxi', 'former-shu-puci-princess',
+                 'former-shu-yu-quanyin'],
+    'sourceLocalSubjectsOnly': True, 'fixedRevisionId': 2542146,
+    'minimumCharacters': 10998, 'minimumBlocks': 6,
+    'sourceHeader': SOURCE_HEADER_REGISTRATIONS['shiguochunqiu-v035']['policy'],
+})
+_H131_TIAN_LINGZI_CHAPTERS = {
+    'jiuguozhi-v006', 'new-v04', 'new-v63', 'old-v001', 'old-v015',
+    'old-v025', 'old-v055', 'old-v136', 'shiguochunqiu-v038', 'shiguochunqiu-v040',
+}
+for _h131_spec in SPECS:
+    if _h131_spec['id'] in _H131_TIAN_LINGZI_CHAPTERS:
+        _h131_spec['subjects'] = list(dict.fromkeys([*_h131_spec['subjects'], 'former-shu-tian-lingzi']))
+next(book for book in BOOKS if book['id'] == 'shiguochunqiu')['description'] += ' 另收卷35前蜀高祖本纪上，完整保留卷题、作者题署、本纪及夹注；父页修订2542146与已存渲染文本固定，子页和模板修订未逐一固定。'
 
 
 def main():

@@ -47,6 +47,51 @@ HOUSEHOLD_FIXTURES = {**TANG_HOUSEHOLD_FIXTURES, **HAN_HOUSEHOLD_FIXTURES, **ZHO
 
 class SourceIntegrityTests(unittest.TestCase):
 
+    def test_sg35_keeps_title_author_and_all_annals_without_sister_chrome(self):
+        raw = json.loads((archive.ROOT / 'sources/shiguochunqiu-v035.json').read_text())
+        chapter = json.loads((archive.ROOT / 'chapters/shiguochunqiu-v035.json').read_text())
+        blocks = archive.source_blocks(raw, with_tags=True)
+        self.assertEqual(blocks[:3], [('十國春秋 卷035‧前蜀一 高袓本紀上', 'h1'),
+                                     ('作者：吳任臣　清', 'p'), ('高袓本紀一', 'h2')])
+        self.assertEqual(len(blocks), 6)
+        self.assertEqual(sum(len(text) for text, tag in blocks), 10998)
+        self.assertEqual([text for text, tag in blocks], [p['original'] for p in chapter['paragraphs']])
+        self.assertEqual(archive.extract(raw['response']['parse']['text']['*'], with_tags=True), blocks[2:])
+        self.assertTrue(blocks[-1][0].endswith('故有是命。'))
+        self.assertIn('令孜養建等爲假子', blocks[3][0])
+        self.assertIn('田師偘帥三指揮使收獲閬州', blocks[3][0])
+        self.assertNotIn('姊妹计划', ''.join(text for text, tag in blocks))
+        self.assertNotIn('卷三十六五', ''.join(text for text, tag in blocks))
+
+    def test_sg35_rejects_changed_parent_rendering_or_header_selection(self):
+        raw = json.loads((archive.ROOT / 'sources/shiguochunqiu-v035.json').read_text())
+        for field, value in [('revid', 2542147), ('pageid', 177491), ('title', '十國春秋/卷036')]:
+            changed = json.loads(json.dumps(raw))
+            changed['response']['parse'][field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                archive.source_blocks(changed, with_tags=True)
+        changed = json.loads(json.dumps(raw))
+        changed['response']['parse']['text']['*'] += ' '
+        with self.assertRaises(ValueError):
+            archive.source_blocks(changed, with_tags=True)
+        changed = json.loads(json.dumps(raw))
+        changed['selection']['sourceHeader']['headerAuthor'] = '作者：吳任臣 清'
+        with self.assertRaises(ValueError):
+            archive.source_blocks(changed, with_tags=True)
+
+    def test_sg35_chrome_exception_never_allows_body_images(self):
+        raw = json.loads((archive.ROOT / 'sources/shiguochunqiu-v035.json').read_text())
+        changed = json.loads(json.dumps(raw))
+        html = changed['response']['parse']['text']['*'] + '<p>有圖<img alt="原書字形" src="glyph.png"></p>'
+        changed['response']['parse']['text']['*'] = html
+        # Exercise the DOM guard even if a future maintainer explicitly pins
+        # another rendering; the one named sister-project icon is the exception.
+        registration = dict(archive.SOURCE_HEADER_REGISTRATIONS['shiguochunqiu-v035'])
+        registration['htmlSha256'] = hashlib.sha256(html.encode()).hexdigest()
+        with patch.dict(archive.SOURCE_HEADER_REGISTRATIONS, {'shiguochunqiu-v035': registration}):
+            with self.assertRaisesRegex(ValueError, 'image'):
+                archive.source_blocks(changed, with_tags=True)
+
     def test_sg44_keeps_source_title_author_and_entire_literary_body(self):
         chapter_id = 'shiguochunqiu-v044'
         catalog = json.loads((archive.ROOT / 'catalog.json').read_text())

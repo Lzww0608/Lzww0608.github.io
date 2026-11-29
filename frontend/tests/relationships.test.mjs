@@ -14,6 +14,25 @@ const nodeIds = new Set(relationshipNodes.map(node => node.id));
 const originals = new Map(loadLibrary().chapters.map(chapter => [chapter.id, chapter]));
 const tenKingdomRulers = JSON.parse(readFileSync(new URL('../../content/five-dynasties/ten-kingdoms-rulers.json', import.meta.url), 'utf8')).people;
 
+test('Tian Lingzi adoptive ties follow the adoption filter in both endpoint views', () => {
+  const personId = 'former-shu-tian-lingzi';
+  const adoption = relationshipNeighborhood(personId, ['adoption']).relationships;
+  const kinship = relationshipNeighborhood(personId, ['kinship']).relationships;
+  for (const id of [
+    'former-shu-tian-lingzi-wang-jian-adoptive-parent',
+    'former-shu-tian-lingzi-jin-hui-adoptive-parent',
+    'former-shu-tian-lingzi-han-jian-adoptive-parent',
+  ]) {
+    const matches = adoption.filter(edge => edge.id === id);
+    assert.equal(matches.length, 1, id);
+    assert.ok(!kinship.some(edge => edge.id === id), `${id}: not biological kinship`);
+    assert.equal(relationshipsForPerson(matches[0].to, ['adoption']).filter(edge => edge.id === id).length, 1);
+  }
+  const siblingId = 'former-shu-tian-lingzi-chen-jingxuan-maternal-brothers';
+  assert.equal(kinship.filter(edge => edge.id === siblingId).length, 1);
+  assert.ok(!adoption.some(edge => edge.id === siblingId));
+});
+
 test('the graph derives all canonical people and preserves contextual metadata', () => {
   assert.equal(nodeIds.size, relationshipNodes.length);
   assert.deepEqual(

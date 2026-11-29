@@ -1,0 +1,481 @@
+{
+  "schemaVersion": 1,
+  "scope": "current-archive",
+  "personId": "former-shu-tian-lingzi",
+  "events": [
+    {
+      "title": "书载获赐功臣铁券",
+      "summary": "本纪夹引费著《器物谱》，记令孜获赐骆谷扈从定难中兴社稷功臣名号、恕十死，并记中和四年十一月受赐。",
+      "sourceDate": "《器物谱》引文：中和四年十一月",
+      "year": 884,
+      "precision": "month",
+      "phase": "service",
+      "notes": [
+        "这是本卷引书所记的受赐，不把名号内的骆谷扈从另补成884年已经发生的具体行程；未独读被引书原件。"
+      ],
+      "id": "former-shu-tian-lingzi-receive-iron-certificate",
+      "sortOrder": 1,
+      "evidence": [
+        {
+          "chapterId": "shiguochunqiu-v035",
+          "paragraphId": "shiguochunqiu-v035-p4",
+          "originalRevision": 1,
+          "originalSha256": "6985c86e9569ec97f4d4655c6c6c45482bc17663f7b960032569db9d0d42c2cc",
+          "excerpt": "又田令孜券文畧曰：「人臣之績，古今莫儔，爵位不足以答元勳，竹帛不足以紀大節。式遵盛典，用表殊庸。宜賜駱谷扈從定難中興社稷功臣，仍恕十死。」敬瑄以中和三年十月受賜，令孜以四年十一月受賜。〉"
+        }
+      ]
+    },
+    {
+      "title": "奉僖宗离长安赴凤翔",
+      "summary": "旧史记河中、太原军逼长安，观军容使田令孜奉僖宗出幸凤翔。",
+      "sourceDate": "光启元年十二月",
+      "year": 886,
+      "precision": "month",
+      "phase": "service",
+      "notes": [
+        "原书仍为光启元年十二月，该月已全在西历886；奉与他书逼迫的叙法各存，不把原文年号替换。"
+      ],
+      "id": "former-shu-tian-lingzi-escort-emperor-fengxiang",
+      "sortOrder": 4,
+      "evidence": [
+        {
+          "chapterId": "shiguochunqiu-v035",
+          "paragraphId": "shiguochunqiu-v035-p4",
+          "originalRevision": 1,
+          "originalSha256": "6985c86e9569ec97f4d4655c6c6c45482bc17663f7b960032569db9d0d42c2cc",
+          "excerpt": "會河中王重榮與令孜爭鹽池，重榮召晉兵犯京師，僖宗復出奔鳳翔。"
+        },
+        {
+          "chapterId": "old-v001",
+          "paragraphId": "old-v001-p11",
+          "originalRevision": 1,
+          "originalSha256": "be25a452266564a5f1d18668aa4274e8cb17a8af7dc3919be2097472dcb87c2c",
+          "excerpt": "十二月，河中、太原之師逼長安，觀軍容使田令孜奉僖宗出幸鳳翔。"
+        }
+      ]
+    },
+    {
+      "title": "夜入王建营中，交付节度观察印牌",
+      "summary": "成都被围，令孜登城以旧日父子恩情与王建交涉，随后夜入王建营中交付印牌；次日陈敬瑄开城。",
+      "sourceDate": "本纪大顺二年八月辛丑；新旧史同事异叙",
+      "year": 891,
+      "precision": "month",
+      "phase": "service",
+      "notes": [
+        "辛丑为本纪该段登城与夜交印叙次，保原书记日，不另显示推定现代日。交印不等于朝廷已经正式授王建西川节度使；旧史随后标龙纪元年的时序另保。"
+      ],
+      "id": "former-shu-tian-lingzi-hand-over-command-seals",
+      "sortOrder": 10,
+      "evidence": [
+        {
+          "chapterId": "shiguochunqiu-v035",
+          "paragraphId": "shiguochunqiu-v035-p4",
+          "originalRevision": 1,
+          "originalSha256": "6985c86e9569ec97f4d4655c6c6c45482bc17663f7b960032569db9d0d42c2cc",
+          "excerpt": "秋八月，建攻敬瑄甚急，顧謂牙將韓武曰：「城破，我與公遞爲節度使。」武等益力戰。敬喧出兵輒敗。時威戎節度使楊晟數數饋以食，建乃分兵據新都，彭州道絕。辛丑，令孜登城呼建曰：「老夫與八哥相厚，何嫌而至此？」建曰：「軍容父子之恩，心何可忘！然兵討不受代者，天子命也。太師改圖，建復何求！」於是令孜夜入建軍，以節度觀察印牌授建，建泣謝，請爲父子如初。壬寅，敬瑄開門出迎。癸卯，建入城，自稱西川留後，安撫軍人百姓，放敬瑄歸花林坊宅，令孜歸碧雞坊宅。"
+        },
+        {
+          "chapterId": "new-v63",
+          "paragraphId": "new-v63-p9",
+          "originalRevision": 1,
+          "originalSha256": "a3799290c29a5e6b80cccf1b21ac1933d3ece4b03a9501ef0a209162bc64986d",
+          "excerpt": "令孜夜入建軍，以節度觀察牌印授建。明日，敬瑄開門迎建。"
+        }
+      ]
+    },
+    {
+      "title": "王建取得成都后，仍被任为监军",
+      "summary": "本纪记王建入成都后以令孜为监军使，新史与旧史也保留复以监军的记载。",
+      "sourceDate": "本纪大顺二年八月入城后的已而；新旧史另有叙次",
+      "year": 891,
+      "precision": "year",
+      "phase": "service",
+      "notes": [
+        "891据本纪上下文，不把后来前蜀建国年当任命年；旧史授职后数月结局的时序不与本纪强合。"
+      ],
+      "id": "former-shu-tian-lingzi-continue-as-monitor-under-wang-jian",
+      "sortOrder": 11,
+      "evidence": [
+        {
+          "chapterId": "shiguochunqiu-v035",
+          "paragraphId": "shiguochunqiu-v035-p4",
+          "originalRevision": 1,
+          "originalSha256": "6985c86e9569ec97f4d4655c6c6c45482bc17663f7b960032569db9d0d42c2cc",
+          "excerpt": "癸卯，建入城，自稱西川留後，安撫軍人百姓，放敬瑄歸花林坊宅，令孜歸碧雞坊宅。已而表敬瑄子陶爲雅州刺史，以令孜爲監軍使，敬瑄隨陶之官。"
+        },
+        {
+          "chapterId": "new-v63",
+          "paragraphId": "new-v63-p9",
+          "originalRevision": 1,
+          "originalSha256": "a3799290c29a5e6b80cccf1b21ac1933d3ece4b03a9501ef0a209162bc64986d",
+          "excerpt": "復以令孜為監軍，既而亦殺之。"
+        },
+        {
+          "chapterId": "old-v136",
+          "paragraphId": "old-v136-p4",
+          "originalRevision": 1,
+          "originalSha256": "ffc2affe380034fdcf41c4249ae44d9eb95db903e86b84e74b6b35aa4d4b7f7c",
+          "excerpt": "令孜仍舊監軍事。"
+        }
+      ]
+    },
+    {
+      "title": "被告通凤翔书信，下狱而死",
+      "summary": "本纪景福二年记王建屡请杀陈、田未获允许，继而使人告发，田令孜被下狱并死于狱中。史书与引文的年份、死法分源保留。",
+      "sourceDate": "本纪景福二年夏四月上下文，未独载令孜死亡日",
+      "year": 893,
+      "precision": "month",
+      "phase": "fall",
+      "notes": [
+        "四月乙亥直接记陈敬瑄被杀，令孜死不强系同一天。893仅为本纪正文所系，非裁定唯一卒年。夹引《蜀梼杌》与旧史相同引文不当两份独立复证。"
+      ],
+      "variants": [
+        {
+          "label": "本卷所引《锦里耆旧传》的景福元年说",
+          "sourceDate": "景福元年春",
+          "year": 892,
+          "summary": "引文说诏贬令孜为湖南监军，王司徒虑变而在府城处死；原文鎰字疑义保留，不据之确定为缢杀。",
+          "evidence": [
+            {
+              "chapterId": "shiguochunqiu-v035",
+              "paragraphId": "shiguochunqiu-v035-p4",
+              "originalRevision": 1,
+              "originalSha256": "6985c86e9569ec97f4d4655c6c6c45482bc17663f7b960032569db9d0d42c2cc",
+              "excerpt": "《錦里耆舊傳》曰：景褔元年春，有詔貶田令孜，授湖南監軍，陳敬瑄于雅州安置。王司徒慮其生變，鎰令孜于府城，斬敬瑄于新津，具表疏其惡。今從《通鑑》。〉"
+            }
+          ]
+        },
+        {
+          "label": "旧史授职后数月下狱饿死",
+          "sourceDate": "本段先记次年春龙纪元年授职，后称数月",
+          "summary": "旧史记令孜仍监军事，数月后有人告通凤翔书问，令孜下狱饿死。纪年链与本纪不合，保留其叙次，不补唯一死亡日。",
+          "evidence": [
+            {
+              "chapterId": "old-v136",
+              "paragraphId": "old-v136-p4",
+              "originalRevision": 1,
+              "originalSha256": "ffc2affe380034fdcf41c4249ae44d9eb95db903e86b84e74b6b35aa4d4b7f7c",
+              "excerpt": "明年春，制授檢校太傅、成都尹、西川節度副大使知節度事、管內觀察處置、雲南八國招撫等使，時龍紀元年也。"
+            },
+            {
+              "chapterId": "old-v136",
+              "paragraphId": "old-v136-p4",
+              "originalRevision": 1,
+              "originalSha256": "ffc2affe380034fdcf41c4249ae44d9eb95db903e86b84e74b6b35aa4d4b7f7c",
+              "excerpt": "數月，或告令孜通鳳翔書問，下獄餓死。"
+            }
+          ]
+        }
+      ],
+      "id": "former-shu-tian-lingzi-imprisonment-and-death",
+      "sortOrder": 12,
+      "evidence": [
+        {
+          "chapterId": "shiguochunqiu-v035",
+          "paragraphId": "shiguochunqiu-v035-p4",
+          "originalRevision": 1,
+          "originalSha256": "6985c86e9569ec97f4d4655c6c6c45482bc17663f7b960032569db9d0d42c2cc",
+          "excerpt": "二年春正月，東川留後顧彥暉既與建有隙，李茂貞欲撫之，請唐更賜彥暉節，唐詔彥暉為東川節度使。茂貞又奏遣知興元府事李繼密救梓州。未幾，建軍敗東川、鳳翔之兵於利州，彥暉求和，請與茂貞絕。二月甲戌，唐加建同平章事。建屢請殺陳敬瑄、田令孜，昭宗不許。夏四月乙亥，建使人告敬瑄謀作亂，殺之新津。又告令孜通鳳翔書，下獄死。〈《蜀檮杌》云：敬瑄廢處雅州，以其子為刺史。既行，建遣殺于三江。令孜仍監其軍，復以令孜陰附鳳翔擒下獄，餓死。《錦里耆舊傳》曰：景褔元年春，有詔貶田令孜，授湖南監軍，陳敬瑄于雅州安置。王司徒慮其生變，鎰令孜于府城，斬敬瑄于新津，具表疏其惡。今從《通鑑》。〉"
+        },
+        {
+          "chapterId": "new-v63",
+          "paragraphId": "new-v63-p9",
+          "originalRevision": 1,
+          "originalSha256": "a3799290c29a5e6b80cccf1b21ac1933d3ece4b03a9501ef0a209162bc64986d",
+          "excerpt": "復以令孜為監軍，既而亦殺之。"
+        },
+        {
+          "chapterId": "old-v136",
+          "paragraphId": "old-v136-p4",
+          "originalRevision": 1,
+          "originalSha256": "ffc2affe380034fdcf41c4249ae44d9eb95db903e86b84e74b6b35aa4d4b7f7c",
+          "excerpt": "數月，或告令孜通鳳翔書問，下獄餓死。"
+        }
+      ]
+    },
+    {
+      "title": "故宅掘得玉玺的身后记载",
+      "summary": "新史追叙令孜为监军时盗埋传国玺，永平二年二月欧阳柔修其故宅，掘地得玺献给王建。",
+      "sourceDate": "新史永平二年二月；偷埋为先前追叙",
+      "year": 912,
+      "precision": "year",
+      "phase": "posthumous",
+      "notes": [
+        "912只限定发现记载，依同章永平纪年与已存王建年表为外框，不把发现年月倒作偷埋日；欧阳柔是掘得者。"
+      ],
+      "id": "former-shu-tian-lingzi-posthumous-seal-discovery",
+      "sortOrder": 14,
+      "evidence": [
+        {
+          "chapterId": "new-v63",
+          "paragraphId": "new-v63-p19",
+          "originalRevision": 1,
+          "originalSha256": "0587884426663b546db388040026f733a28dcf8ff6f4d9cb18645c38d9ac5bcd",
+          "excerpt": "初，田令孜之為監軍也，盜唐傳國璽入于蜀而埋之，二月，尚食使歐陽柔治令孜故第，穿地而得之，以獻。"
+        }
+      ]
+    },
+    {
+      "title": "收王建等随驾五都将领为养子",
+      "summary": "王建、晋晖、韩建、张造、李师泰等率军到行在后隶属令孜，令孜收他们为假子。",
+      "sourceDate": "本纪中和三年十二月之后的明年；新旧史随驾五都记载",
+      "year": null,
+      "precision": "range",
+      "phase": "uncertain",
+      "yearRange": {
+        "start": 884,
+        "end": 885
+      },
+      "notes": [
+        "中和四年跨西历884—885，未补收养月日；赐财、拜将省主，不全归田令孜。关系只登记现有王建、晋晖、韩建身份，张造、李师泰本批不扩为独立人物或后代谱系。"
+      ],
+      "id": "former-shu-tian-lingzi-adopt-five-commanders",
+      "sortOrder": 2,
+      "evidence": [
+        {
+          "chapterId": "shiguochunqiu-v035",
+          "paragraphId": "shiguochunqiu-v035-p4",
+          "originalRevision": 1,
+          "originalSha256": "6985c86e9569ec97f4d4655c6c6c45482bc17663f7b960032569db9d0d42c2cc",
+          "excerpt": "自稱留後，以建等領屬州刺史，時中和三年十二月也。明年，建與晉輝、韓建、張造、李師泰等各率一都赴行在，僖宗得之大喜，以屬十軍觀軍容使田令孜。令孜養建等爲假子，賜與巨萬，拜諸衛將軍，號「隨駕五都」。"
+        },
+        {
+          "chapterId": "new-v63",
+          "paragraphId": "new-v63-p3",
+          "originalRevision": 1,
+          "originalSha256": "edce229defc4660d7844e56bb6a456afeb90a92c96920d8d402cbfcd1cf37af8",
+          "excerpt": "以屬十軍觀軍容使田令孜，令孜以建等為養子。"
+        },
+        {
+          "chapterId": "old-v136",
+          "paragraphId": "old-v136-p2",
+          "originalRevision": 1,
+          "originalSha256": "da7a6416b5d6e24010a9004f5cd51f267592292a2e54962cf2bf029ece6e67b4",
+          "excerpt": "即晉暉、李師泰、張造與二建也，因號曰隨駕五都，田令孜皆錄為假子。"
+        }
+      ]
+    },
+    {
+      "title": "与王重荣争盐池，调镇引起冲突",
+      "summary": "本纪与新史记令孜和王重荣争盐池；旧史另述其欲拆散王重荣与李克用势力而调镇。调往定州、兖州的说法分存。",
+      "sourceDate": "光启元年及旧史十一月上下文",
+      "year": null,
+      "precision": "range",
+      "phase": "uncertain",
+      "yearRange": {
+        "start": 885,
+        "end": 886
+      },
+      "notes": [
+        "原文各书归因分层；王重荣所示伪诏是诱使李克用相信的假诏，不立令孜真实密诏或弑帝事件。"
+      ],
+      "id": "former-shu-tian-lingzi-salt-dispute-and-wang-chongrong-transfer",
+      "sortOrder": 3,
+      "evidence": [
+        {
+          "chapterId": "shiguochunqiu-v035",
+          "paragraphId": "shiguochunqiu-v035-p4",
+          "originalRevision": 1,
+          "originalSha256": "6985c86e9569ec97f4d4655c6c6c45482bc17663f7b960032569db9d0d42c2cc",
+          "excerpt": "光啟元年，僖宗還長安，使建與晉暉等將神策軍宿衛。會河中王重榮與令孜爭鹽池，重榮召晉兵犯京師，僖宗復出奔鳳翔。"
+        },
+        {
+          "chapterId": "old-v025",
+          "paragraphId": "old-v025-p17",
+          "originalRevision": 1,
+          "originalSha256": "1f3022243390c05054d6e6fad01a2addc7d28ad0d94d53de9daedd75b7a8e361",
+          "excerpt": "時觀軍容使田令孜君側擅權，惡王重榮與武皇膠固，將離其勢，乃移重榮於定州。"
+        },
+        {
+          "chapterId": "new-v04",
+          "paragraphId": "new-v04-p10",
+          "originalRevision": 1,
+          "originalSha256": "a617c59de16a806331db5ef492611777c74287e9505ede7e35e95e3fea79d81f",
+          "excerpt": "光啟元年，河中王重榮與宦者田令孜有隙，徙重榮兗州"
+        }
+      ]
+    },
+    {
+      "title": "赴兴元后请求出任西川监军",
+      "summary": "僖宗至兴元后，令孜恐因皇帝流离获罪，请为西川监军，由杨复恭接替军容使。",
+      "sourceDate": "光启二年赴兴元后、三年招王建入蜀前；新旧史相应记载",
+      "year": null,
+      "precision": "range",
+      "phase": "uncertain",
+      "yearRange": {
+        "start": 886,
+        "end": 887
+      },
+      "notes": [
+        "本纪对应处写杨复光，与本卷前述其死及新旧史杨复恭字样不合；把此差异留在来源说明，不改原文或合并二人。赴兴元三月不是已确定的监军任命日。"
+      ],
+      "id": "former-shu-tian-lingzi-request-xichuan-monitor",
+      "sortOrder": 5,
+      "evidence": [
+        {
+          "chapterId": "shiguochunqiu-v035",
+          "paragraphId": "shiguochunqiu-v035-p4",
+          "originalRevision": 1,
+          "originalSha256": "6985c86e9569ec97f4d4655c6c6c45482bc17663f7b960032569db9d0d42c2cc",
+          "excerpt": "二年春三月，移幸興元，以建爲清道斬斫使，負玉璽以從行。"
+        },
+        {
+          "chapterId": "shiguochunqiu-v035",
+          "paragraphId": "shiguochunqiu-v035-p4",
+          "originalRevision": 1,
+          "originalSha256": "6985c86e9569ec97f4d4655c6c6c45482bc17663f7b960032569db9d0d42c2cc",
+          "excerpt": "是時令孜以天子播越，由己致之，懼且得罪。西川節度使陳敬瑄，令孜同母弟也，令孜因求爲西川監軍，薦樞密使楊復光代爲觀軍容使。頃之，復光斥令孜之黨，出建爲利州刺史。"
+        },
+        {
+          "chapterId": "shiguochunqiu-v035",
+          "paragraphId": "shiguochunqiu-v035-p4",
+          "originalRevision": 1,
+          "originalSha256": "6985c86e9569ec97f4d4655c6c6c45482bc17663f7b960032569db9d0d42c2cc",
+          "excerpt": "三年，山南西道節度使楊守亮忌建驍勇，數數召建往。"
+        },
+        {
+          "chapterId": "new-v63",
+          "paragraphId": "new-v63-p5",
+          "originalRevision": 1,
+          "originalSha256": "5c998d17b23c95771b6eac4696fc87dfa43d28ed8ae2ba9dc3acb4356abab5dc",
+          "excerpt": "令孜因求為西川監軍，楊復恭代為軍容使。"
+        },
+        {
+          "chapterId": "old-v136",
+          "paragraphId": "old-v136-p3",
+          "originalRevision": 1,
+          "originalSha256": "d18cc9ee2935ee171d4dee0823f2f4186efd09b9d8eb8ce90a2131e131e667b8",
+          "excerpt": "令孜懼逼，求為西川監軍，楊復恭代為觀軍容使。"
+        }
+      ]
+    },
+    {
+      "title": "以养父身份招王建入成都",
+      "summary": "陈敬瑄担心王建与顾彦朗结好，令孜称王建为自己的儿子，派人写信招来；陈敬瑄中途反悔，引发冲突。",
+      "sourceDate": "本纪光启三年叙次；旧史明记光启三年",
+      "year": null,
+      "precision": "range",
+      "phase": "uncertain",
+      "yearRange": {
+        "start": 887,
+        "end": 888
+      },
+      "notes": [
+        "光启三年跨西历887—888，未独载召信日；王建入蜀精兵二千与旧史三千分源。阿父、何父为局部称谓，不新增何姓养父。"
+      ],
+      "id": "former-shu-tian-lingzi-summon-wang-jian-to-chengdu",
+      "sortOrder": 6,
+      "evidence": [
+        {
+          "chapterId": "shiguochunqiu-v035",
+          "paragraphId": "shiguochunqiu-v035-p4",
+          "originalRevision": 1,
+          "originalSha256": "6985c86e9569ec97f4d4655c6c6c45482bc17663f7b960032569db9d0d42c2cc",
+          "excerpt": "三年，山南西道節度使楊守亮忌建驍勇，數數召建往。"
+        },
+        {
+          "chapterId": "shiguochunqiu-v035",
+          "paragraphId": "shiguochunqiu-v035-p4",
+          "originalRevision": 1,
+          "originalSha256": "6985c86e9569ec97f4d4655c6c6c45482bc17663f7b960032569db9d0d42c2cc",
+          "excerpt": "會東川節度使顧彥朗與建相親，敬瑄恐其相暱也，謀于令孜，令孜曰：「王八，吾兒也，以一介召之，可置麾下。」乃折簡招建曰：「中原多故，惟三蜀可以偷安。陳公恢廓無疑，吾父子輔之，萬全必矣。」建聞命大喜，因至梓州，謂彥朗曰：「十軍阿父召我，我欲至成都見陳公，以求一鎮。」卽以其家屬託彥朗，選精兵二千與從子宗鐬、假子宗瑤、宗弼、宗侃、宗弁等馳之成都。行至鹿頭關，西川參謀李乂謂敬瑄曰：「王建，虎也，奈何延之入室？」〈《蜀檮杌》載李乂曰：「建，今之姦雄，狼顯久矣，必不爲人下。若爲將校，亦非公之利。」今從《通鑑》。〉敬瑄悟，亟遣人止之，且增修守備。建大怒，破關而進，敗漢州刺史張頊於綿竹，遂取漢州。彥朗聞之，出兵相助，列軍于學射山。敬瑄命偏將句惟立逆戰，建擊敗之於蠶北，又拔德陽。敬瑄遣使來讓，對曰：「十軍何父召我，未及門而拒之，重爲顧公所疑，退無歸矣。」令孜登樓慰諭，建與諸將截髮羅拜曰：「今既無歸，且辭何父作賊。」是時彥朗以其弟彥睴爲漢州刺史，發兵助攻成都，三日不克而退，還屯漢州。敬瑄告難於朝，僖宗命中使和解之，又令李茂貞以書來諭，皆不從。"
+        },
+        {
+          "chapterId": "old-v136",
+          "paragraphId": "old-v136-p3",
+          "originalRevision": 1,
+          "originalSha256": "d18cc9ee2935ee171d4dee0823f2f4186efd09b9d8eb8ce90a2131e131e667b8",
+          "excerpt": "時光啟三年。"
+        }
+      ]
+    },
+    {
+      "title": "责问徐耕不杀人，徐耕杀俘复命",
+      "summary": "徐耕在陈、田守成都时保全多人性命，令孜怀疑其掌生杀而不刑人，徐耕夜杀几名俘囚复命。",
+      "sourceDate": "徐氏太后传追叙守成都时，未独年月",
+      "year": null,
+      "precision": "undated",
+      "phase": "uncertain",
+      "notes": [
+        "数千是徐耕保活人数，数人是所杀俘囚；施刑者徐耕，不移为令孜亲自行刑。"
+      ],
+      "id": "former-shu-tian-lingzi-pressure-xu-geng",
+      "sortOrder": 7,
+      "evidence": [
+        {
+          "chapterId": "shiguochunqiu-v038",
+          "paragraphId": "shiguochunqiu-v038-p3",
+          "originalRevision": 1,
+          "originalSha256": "29200c76c013c1d34e73937b26a745d868d7e7408c7f1d995045bf38dd4108bb",
+          "excerpt": "當田令孜、陳敬瑄守成都日，耕爲内外都指揮使，所全活常至數千人。令孜謂之曰：“公掌生殺而不刑一人，有異志邪？”耕不得已，夜戮俘囚數人以復命。"
+        }
+      ]
+    },
+    {
+      "title": "以杨晟暂任威戎节度使守彭州",
+      "summary": "本纪追叙令孜以故将杨晟假威戎节度使，令守彭州。",
+      "sourceDate": "龙纪元年正月记事中的先是，任命年月未独载",
+      "year": null,
+      "precision": "undated",
+      "phase": "uncertain",
+      "notes": [
+        "假为暂任或权授，不据随后战日补成任命日，也不补朝廷已经正式批准。"
+      ],
+      "id": "former-shu-tian-lingzi-appoint-yang-sheng-at-pengzhou",
+      "sortOrder": 8,
+      "evidence": [
+        {
+          "chapterId": "shiguochunqiu-v035",
+          "paragraphId": "shiguochunqiu-v035-p4",
+          "originalRevision": 1,
+          "originalSha256": "6985c86e9569ec97f4d4655c6c6c45482bc17663f7b960032569db9d0d42c2cc",
+          "excerpt": "先是，田令孜以故將楊晟假威戎節度使，使守彭州，建再攻彭州，敬瑄遺行章將兵五萬屯新繁以救之，至是戰敗，晟亦懼，徙屯三交。"
+        }
+      ]
+    },
+    {
+      "title": "与陈敬瑄拒朝命，冯涓不能到任",
+      "summary": "冯涓传记他获擢眉州刺史，田、陈拒朝命，不让其到任。",
+      "sourceDate": "冯涓传昭宗时追叙，未独载年月",
+      "year": null,
+      "precision": "undated",
+      "phase": "uncertain",
+      "notes": [
+        "官职为冯涓所得，不写作田令孜任眉州刺史，也不补令孜单独下令的具体方式。"
+      ],
+      "id": "former-shu-tian-lingzi-block-feng-juan-appointment",
+      "sortOrder": 9,
+      "evidence": [
+        {
+          "chapterId": "shiguochunqiu-v040",
+          "paragraphId": "shiguochunqiu-v040-p2",
+          "originalRevision": 1,
+          "originalSha256": "d74d5e6cf905da824f5d405e12d658f86b81d5a4b2c6e5147cc2d8b113538701",
+          "excerpt": "昭宗時官祠部郎中，擢眉州刺史。時田、陳拒朝命，不令之任。"
+        }
+      ]
+    },
+    {
+      "title": "接待李承嗣，转劝李克用暂务和解",
+      "summary": "李承嗣为上源之难奉表行在，令孜为他安排住宿并慰谕，让其转达给李克用，暂且致力和解。",
+      "sourceDate": "李承嗣传追叙上源之难后，邻文纪年次序有异",
+      "year": null,
+      "precision": "undated",
+      "phase": "uncertain",
+      "notes": [
+        "本传先光启初后追叙上源，与他处中和四年的记法分存；授左散骑常侍为李承嗣所得，不当作田令孜官职，省主授官方不擅补。"
+      ],
+      "id": "former-shu-tian-lingzi-li-chengsi-mediation",
+      "sortOrder": 13,
+      "evidence": [
+        {
+          "chapterId": "old-v055",
+          "paragraphId": "old-v055-p9",
+          "originalRevision": 1,
+          "originalSha256": "e084b6592529cded8299ba1d06f90b2cb531bf62e5399756f93f5ff3dbd71a1e",
+          "excerpt": "上源之難，遣承嗣奉表行在，陳訴其事。觀軍容田令孜館而慰諭，令達情於武皇，姑務葉和，仍授以左散騎常侍。"
+        }
+      ]
+    }
+  ]
+}

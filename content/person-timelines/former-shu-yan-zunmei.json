@@ -127,7 +127,23 @@
       "yearRange": {
         "start": 903,
         "end": 904
-      }
+      },
+      "variants": [
+        {
+          "label": "本纪以杀他囚应诏记免诛",
+          "sourceDate": "天复三年春正月，是月",
+          "summary": "本纪称致仕枢密使严遵美与西川监军鱼全异字获全，施事是王建杀别囚应诏；卷46藏匿说继续保留。",
+          "evidence": [
+            {
+              "chapterId": "shiguochunqiu-v035",
+              "paragraphId": "shiguochunqiu-v035-p4",
+              "originalRevision": 1,
+              "originalSha256": "6985c86e9569ec97f4d4655c6c6c45482bc17663f7b960032569db9d0d42c2cc",
+              "excerpt": "天復三年春正月，唐帝還長安，王貢茶布等十萬。是月，唐令所在收捕宦官，王殺他囚以應詔，于是西川監軍魚全𧛑、致仕樞密使嚴遵美獲全。"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "former-shu-yan-zunmei-neishijian-after-accession",
@@ -149,6 +165,29 @@
       ],
       "notes": [
         "即位与任官分开，不把王建即位确日或其他人的任命年月挪作此日。"
+      ],
+      "variants": [
+        {
+          "label": "本纪开国任内侍监",
+          "sourceDate": "天复七年九月即位后辛丑任官叙次",
+          "summary": "本纪明记以唐观军容使严遵美为内侍监，与本传高祖即位后的任命相参；不以己亥即位日代替授官日。",
+          "evidence": [
+            {
+              "chapterId": "shiguochunqiu-v035",
+              "paragraphId": "shiguochunqiu-v035-p6",
+              "originalRevision": 1,
+              "originalSha256": "14426430c92892c041bba26613affdd5f6d6f356998f1d6d29279e5a37fcde2a",
+              "excerpt": "己亥，卽皇帝位，〈按歐陽《五代史》、劉恕《十國紀年》皆云天復七年九月卽位，明年改元。"
+            },
+            {
+              "chapterId": "shiguochunqiu-v035",
+              "paragraphId": "shiguochunqiu-v035-p6",
+              "originalRevision": 1,
+              "originalSha256": "14426430c92892c041bba26613affdd5f6d6f356998f1d6d29279e5a37fcde2a",
+              "excerpt": "辛丑，以前東川節度使兼侍中王宗佶爲中書令，韋莊爲左散騎常侍、判中書門下事，閬州防禦使唐道襲爲內樞密使，〈《五代史》作唐襲，今從《通鑑》、《蜀檮杌》。〉任知巳、潘峭爲宣徽南北院使，鄭騫爲御史中丞，張格、王鍇爲翰林學士，周博雅爲成都尹。立次子秘書少監宗㦤爲遂王，以族子宗裕爲太傅，王宗侃爲太保兼侍中，以唐觀軍容使嚴遵美爲內侍監，授唐室舊臣王進等三十二人官爵有差，又宋玭等百餘人咸見信用。"
+            }
+          ]
+        }
       ]
     },
     {

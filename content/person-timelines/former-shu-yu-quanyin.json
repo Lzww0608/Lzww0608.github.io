@@ -28,7 +28,30 @@
       "yearRange": {
         "start": 903,
         "end": 904
-      }
+      },
+      "variants": [
+        {
+          "label": "本纪鱼全异字及免诛的叙法",
+          "sourceDate": "天复三年春正月，是月",
+          "summary": "本纪作鱼全𧛑，记与严遵美获全；卷46作鱼全禋并记王建藏匿。以共同官职与事件局部对应，异字保留，不补始任日。",
+          "evidence": [
+            {
+              "chapterId": "shiguochunqiu-v035",
+              "paragraphId": "shiguochunqiu-v035-p4",
+              "originalRevision": 1,
+              "originalSha256": "6985c86e9569ec97f4d4655c6c6c45482bc17663f7b960032569db9d0d42c2cc",
+              "excerpt": "天復三年春正月，唐帝還長安，王貢茶布等十萬。是月，唐令所在收捕宦官，王殺他囚以應詔，于是西川監軍魚全𧛑、致仕樞密使嚴遵美獲全。"
+            },
+            {
+              "chapterId": "shiguochunqiu-v046",
+              "paragraphId": "shiguochunqiu-v046-p9",
+              "originalRevision": 1,
+              "originalSha256": "73f3ea52eeb19ae36ffe808a530fd9bba1a3cd45ccbd8ffecd9ba335689e7b9f",
+              "excerpt": "明年，唐詔所在宦官皆賜死，遵美及西川監軍魚全禋爲高祖所匿獲免。"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
