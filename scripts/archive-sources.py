@@ -1026,7 +1026,7 @@ def source_modern_header_details(payload, policy):
 
 
 def source_bibliographic_header_details(payload, policy):
-    if (source_header_registration(payload)['id'] not in {'shiguochunqiu-v044', 'shiguochunqiu-v042'}
+    if (source_header_registration(payload)['id'] not in {'shiguochunqiu-v044', 'shiguochunqiu-v042', 'shiguochunqiu-v047'}
             or selected_source_header(payload) != policy):
         raise ValueError('Bibliographic title requires its fixed source rendering')
 
@@ -1139,7 +1139,7 @@ def source_header_details(payload):
     registration = source_header_registration(payload)
     if registration['id'] == 'nanshi-v003':
         return source_modern_header_details(payload, policy)
-    if registration['id'] in {'shiguochunqiu-v044', 'shiguochunqiu-v042'}:
+    if registration['id'] in {'shiguochunqiu-v044', 'shiguochunqiu-v042', 'shiguochunqiu-v047'}:
         return source_bibliographic_header_details(payload, policy)
     if registration['id'] in {'shiguochunqiu-v035', 'shiguochunqiu-v036'}:
         return source_bibliographic_chrome_header_details(payload, policy)
@@ -1713,6 +1713,12 @@ SPECS.append(json.loads('{"id":"shiguochunqiu-v036","bookId":"shiguochunqiu","vo
 SPECS.append(json.loads('{"id":"shiguochunqiu-v042","bookId":"shiguochunqiu","volume":42,"position":42,"title":"卷 42 · 前蜀列传八","page":"十國春秋/卷042","subjects":["zhu-wen","liu-han","kang-huaiying","liu-xun","wang-chongshi","liu-zhijun","huo-yanwei","former-shu-tang-wenyi","fu-daozhao","former-shu-yan-zunmei","wang-jian-former-shu","wang-yan-former-shu","former-shu-tian-lingzi"],"sourceLocalSubjectsOnly":true,"fixedRevisionId":2440168,"minimumCharacters":6312,"minimumBlocks":37,"sourceHeader":{"kind":"wikisource-bibliographic-center-v2","headerTitle":"十國春秋 卷四十二‧前蜀八 列傳","headerAuthor":"作者：吳任臣\u3000清"}}'))
 next(book for book in BOOKS if book['id'] == 'shiguochunqiu')['description'] += ' 另收卷36前蜀高祖本纪下和卷42前蜀列传八，完整保存卷题、作者题署、本纪、列传、夹注、诗文与史论；父页修订分别固定为2542150、2440168，所引子页与模板未逐一固定。原文疑字与各书分歧分别保留。'
 
+
+SOURCE_HEADER_REGISTRATIONS['shiguochunqiu-v047'] = {'id': 'shiguochunqiu-v047', 'bookId': 'shiguochunqiu', 'volume': 47, 'title': '卷 47 · 前蜀僧道人物列传', 'page': '十國春秋/卷047', 'fixedRevisionId': 2438861, 'pageid': 1095353, 'htmlSha256': '047cb6f23f7c31b1d26a4bc797bb910c77d1a94a1c64dc130c1f9378bc0ed545', 'policy': {'kind': 'wikisource-bibliographic-center-v2', 'headerTitle': '十國春秋 卷四十七‧前蜀十三 列傳', 'headerAuthor': '作者：吳任臣\u3000清'}}
+SOURCE_HEADER_NAVIGATION['shiguochunqiu-v047'] = ['←', '卷四十六‧前蜀十二', '卷四十八‧後蜀一', '→']
+SPECS.append({'id': 'shiguochunqiu-v047', 'bookId': 'shiguochunqiu', 'volume': 47, 'title': '卷 47 · 前蜀僧道人物列传', 'page': '十國春秋/卷047', 'fixedRevisionId': 2438861, 'position': 47, 'subjects': ['wang-jian-former-shu', 'qian-liu', 'gao-jixing', 'wang-yan-former-shu', 'li-siyuan'], 'sourceLocalSubjectsOnly': True, 'minimumCharacters': 4253, 'minimumBlocks': 15, 'sourceHeader': {'kind': 'wikisource-bibliographic-center-v2', 'headerTitle': '十國春秋 卷四十七‧前蜀十三 列傳', 'headerAuthor': '作者：吳任臣\u3000清'}})
+SOUTHERN_TANG_COMPLETE_NOTES['shiguochunqiu-v047'] = ['完整保存《十国春秋》所选卷的卷题、作者题署、两处列名题行、正文、夹注和诗文；作者栏属于来源页面编排层。', '古籍原作已属公版；维基文库整理文本按 CC BY-SA 4.0 署名并以相同方式共享。', '父页修订2438861与已保存渲染文本固定；所引Page子页和模板修订未逐一固定。疑字、缺字、异文与神异叙事依原文保留，不把同作品别本当独立复证。已收其他卷见目录，不表示全书已收录。']
+next(book for book in BOOKS if book['id'] == 'shiguochunqiu')['description'] += ' 另收卷47前蜀僧道人物列传，完整保存卷题、作者题署、两处列名题行、正文、夹注与诗文；父页修订2438861与已存渲染文本固定，子页和模板未逐一固定。本卷女仙、诗题歌伎及未具名群体依原段语境辨明，未知身份保留不确定性。'
 
 def main():
     # The physical archive keeps its historical path and all existing IDs.

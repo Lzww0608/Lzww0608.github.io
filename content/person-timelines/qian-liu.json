@@ -809,6 +809,52 @@
       "notes": [
         "光化元年是本传攻苏州叙事的起点，释放没有独立年月；释之与四年后复还不合并成同一时点。"
       ]
+    },
+    {
+      "id": "qian-liu-guanxiu-poem-fourteen-forty-states",
+      "title": "贯休献诗，拒改州数与厚赠两说并存",
+      "summary": "正文记乾宁中贯休献诗称十四州，钱镠欲令改作四十州才接见，贯休拒绝；夹注另记厚赠与刻碑，另列异说，不合成唯一经过。",
+      "sourceDate": "乾宁中；西历894—898年号范围",
+      "evidence": [
+        {
+          "chapterId": "shiguochunqiu-v047",
+          "paragraphId": "shiguochunqiu-v047-p5",
+          "originalRevision": 1,
+          "originalSha256": "5ff851c5cb4105410c8a12d457f62689c97c2a88aabe3117cc21d21fefee9c1a",
+          "excerpt": "乾寧中，謁吴越武肅王，獻詩云：“滿堂花醉三千客，一劍霜寒十四州。”武肅王命改爲四十州，乃可相見，貫休曰：“州亦難添，詩亦難改，閒雲孤鶴，何不可飛！”"
+        }
+      ],
+      "year": null,
+      "phase": "uncertain",
+      "precision": "range",
+      "sortOrder": 43,
+      "yearRange": {
+        "start": 894,
+        "end": 898
+      },
+      "notes": [
+        "吴越武肃王为史家追称，不将王号、谥号提前到乾宁中；同一作品夹注异说不算独立复证。",
+        "894—898只限定正文乾宁中的献诗叙事，不给夹注未另系年的刻碑补出日期。"
+      ],
+      "variants": [
+        {
+          "label": "同卷夹注另记厚赠与刻碑",
+          "sourceDate": "一云，未另系年",
+          "summary": "夹注记贯休献诗合意、馈赠丰厚，钱王将诗刻在列平越将校姓名的功臣碑背；与正文拒改州数的叙述分别保留。",
+          "notes": [
+            "这是同一作品夹注的另一叙法，不是独立史料复证；刻碑不强定发生于乾宁中。"
+          ],
+          "evidence": [
+            {
+              "chapterId": "shiguochunqiu-v047",
+              "paragraphId": "shiguochunqiu-v047-p5",
+              "originalRevision": 1,
+              "originalSha256": "5ff851c5cb4105410c8a12d457f62689c97c2a88aabe3117cc21d21fefee9c1a",
+              "excerpt": "〈一云貫休投詩於武肅，甚愜旨，遺贈亦豐。王立功臣碑，列平越將校姓名，遂刊貫休詩於碑陰，見重如此。〉"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
