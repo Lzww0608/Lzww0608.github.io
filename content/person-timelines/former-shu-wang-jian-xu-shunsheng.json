@@ -527,6 +527,109 @@
         "919—921仅限太后纳女、韦妃入宫，不将历次晋封元妃同定此范围内某月日。",
         "女孙意为孙女，未补父名。"
       ]
+    },
+    {
+      "id": "former-shu-wang-jian-xu-shunsheng-daci-rewards-zhang-pin",
+      "title": "赏张蠙诗，赐笺命进诗作",
+      "summary": "张蠙传记太后游大慈寺见诗而欣赏，问明作者后赐霞光笺五百幅，命抄诗进献；张蠙献二百章。",
+      "sourceDate": "后主践阼后的游寺记载，未独年月",
+      "year": null,
+      "precision": "range",
+      "phase": "uncertain",
+      "sortOrder": 9,
+      "evidence": [
+        {
+          "chapterId": "shiguochunqiu-v044",
+          "paragraphId": "shiguochunqiu-v044-p13",
+          "originalRevision": 1,
+          "originalSha256": "466c838b98ac320dbb901e807eacb0389874fb717f24075920c1174492ecaeda",
+          "excerpt": "太后深加欣賞，顧問寺僧，僧以蠙對，乃賜霞光牋五百幅，令寫所業詩以進，蠙攟篋中藏，得詩二百章獻焉。"
+        },
+        {
+          "chapterId": "shiguochunqiu-v038",
+          "paragraphId": "shiguochunqiu-v038-p3",
+          "originalRevision": 1,
+          "originalSha256": "29200c76c013c1d34e73937b26a745d868d7e7408c7f1d995045bf38dd4108bb",
+          "excerpt": "及嗣皇帝位，尊賢妃爲順聖皇太后，淑妃爲翊聖皇太妃"
+        },
+        {
+          "chapterId": "new-v63",
+          "paragraphId": "new-v63-p25",
+          "originalRevision": 1,
+          "originalSha256": "c67fe60ea90c9167acb0bf04259bf096b925de6ae6df8ca186d5e14fd0e3d146",
+          "excerpt": "光天元年六月，建卒，年七十二。"
+        },
+        {
+          "chapterId": "new-v63",
+          "paragraphId": "new-v63-p25",
+          "originalRevision": 1,
+          "originalSha256": "c67fe60ea90c9167acb0bf04259bf096b925de6ae6df8ca186d5e14fd0e3d146",
+          "excerpt": "太子立，去「宗」名衍。"
+        },
+        {
+          "chapterId": "new-v63",
+          "paragraphId": "new-v63-p34",
+          "originalRevision": 1,
+          "originalSha256": "de42365053bde337e186dcc0e1a5172d2e08868c3f5cb86bfdf1aa766a77b67d",
+          "excerpt": "魏王繼岌至成都，衍君臣面縛輿櫬，出降于七里亭。"
+        }
+      ],
+      "notes": [
+        "太后身份按王衍朝上下文及同书后妃传锚定；后主拟召知制诰及赐白金不移给太后。",
+        "918—925只是王衍在位的西历外框，未确定本事的具体年、月、日，也不表示逐年持续。"
+      ],
+      "yearRange": {
+        "start": 918,
+        "end": 925
+      }
+    },
+    {
+      "id": "former-shu-wang-jian-xu-shunsheng-jinhua-portrait-subject",
+      "title": "王衍命绘其像于金华宫",
+      "summary": "杜齯龟传记后主命画高祖及太后、太妃画像于青城山金华宫，太后依王衍朝称谓辨为顺圣徐氏。",
+      "sourceDate": "原书乾德时，未独记绘像年月",
+      "year": null,
+      "precision": "range",
+      "phase": "uncertain",
+      "sortOrder": 10,
+      "evidence": [
+        {
+          "chapterId": "shiguochunqiu-v044",
+          "paragraphId": "shiguochunqiu-v044-p23",
+          "originalRevision": 1,
+          "originalSha256": "ccfa1eb03b12cb272464fdeaf0c00b7c3931e5b77106fe171eb5abd9f040600e",
+          "excerpt": "乾德時，後主以高祖受唐恩，乃改唐道襲私第爲上清宫，摶王子晉像爲遠祖於上清祖殿，命齯龜寫唐二十一帝御容於殿堂之四壁，又命齯龜寫高祖貌及太后、太妃真於青城山金華宫"
+        },
+        {
+          "chapterId": "shiguochunqiu-v038",
+          "paragraphId": "shiguochunqiu-v038-p3",
+          "originalRevision": 1,
+          "originalSha256": "29200c76c013c1d34e73937b26a745d868d7e7408c7f1d995045bf38dd4108bb",
+          "excerpt": "及嗣皇帝位，尊賢妃爲順聖皇太后，淑妃爲翊聖皇太妃"
+        },
+        {
+          "chapterId": "new-v63",
+          "paragraphId": "new-v63-p29",
+          "originalRevision": 1,
+          "originalSha256": "08c0f7016ac0166593c4aad00ac635c8eb464d1f4dcca20c64546c8c0d3bf5f8",
+          "excerpt": "衍立之明年，改元乾德。"
+        },
+        {
+          "chapterId": "new-v63",
+          "paragraphId": "new-v63-p34",
+          "originalRevision": 1,
+          "originalSha256": "de42365053bde337e186dcc0e1a5172d2e08868c3f5cb86bfdf1aa766a77b67d",
+          "excerpt": "魏王繼岌至成都，衍君臣面縛輿櫬，出降于七里亭。"
+        }
+      ],
+      "notes": [
+        "只记录被命绘像；未证明太后本人亲临、亲自下令，或与咸康游山同日。",
+        "919—925是乾德年号与王衍在位的西历外框；不能把乾德末月机械截在924年，亦不与咸康游山强并同日。"
+      ],
+      "yearRange": {
+        "start": 919,
+        "end": 925
+      }
     }
   ]
 }

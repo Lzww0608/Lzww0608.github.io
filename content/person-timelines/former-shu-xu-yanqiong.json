@@ -173,6 +173,36 @@
       ],
       "notes": [
         "不把后文乾德末的掌兵日期移作本次任官或封爵日，也不补未明施授者。"
+      ],
+      "variants": [
+        {
+          "label": "郑艺碑文分叙授武德军与后来加官封爵",
+          "summary": "本传把武德军节度使兼中书令、赵国公和五千户合叙；卷44所引郑艺碑先叙授武德军节度使，后叙册中书令、赵国公，加一千户通前五千户，两种叙次分别保留。",
+          "sourceDate": "两段均未独记各次授官封爵年月",
+          "evidence": [
+            {
+              "chapterId": "shiguochunqiu-v044",
+              "paragraphId": "shiguochunqiu-v044-p16",
+              "originalRevision": 1,
+              "originalSha256": "d75010e5944b6699f5f951b011d39f2d9f560228b0f93f825aac4fe44de8186d",
+              "excerpt": "爰求賢帥，式愸雄藩，乃授公武德軍節度使。"
+            },
+            {
+              "chapterId": "shiguochunqiu-v044",
+              "paragraphId": "shiguochunqiu-v044-p16",
+              "originalRevision": 1,
+              "originalSha256": "d75010e5944b6699f5f951b011d39f2d9f560228b0f93f825aac4fe44de8186d",
+              "excerpt": "爵賞既行，中外同嘉，遂册拜中書令、趙國公，加食一千户，通前五千户。"
+            },
+            {
+              "chapterId": "shiguochunqiu-v046",
+              "paragraphId": "shiguochunqiu-v046-p6",
+              "originalRevision": 1,
+              "originalSha256": "4b380afe3c080e48b85df1ed223c6afba0b955c9e48a0b0028f3eb1dd12e266c",
+              "excerpt": "以國戚授武德軍節度使，兼中書令，封趙國公，食邑五千户。"
+            }
+          ]
+        }
       ]
     },
     {
@@ -269,6 +299,126 @@
       "notes": [
         "未名皇亲群体不拆成个别女性或已有人物赴宴事件。",
         "孟字的方言解释及后蜀高祖馆居被原书连作先兆，不认作已证预言；也不据馆宅新增徐亲自接待孟知祥的经历。"
+      ]
+    },
+    {
+      "id": "former-shu-xu-yanqiong-stele-reports-retention-request",
+      "title": "碑记将校吏民等请留任",
+      "summary": "郑艺碑文记武德军将校、吏民、僧道和耆老等请上报徐延琼德政，并请求让他留任；碑又引皇帝答允并命郑艺撰文。",
+      "sourceDate": "碑作明孝皇帝受命之六年、正月，未核定对应年号",
+      "year": null,
+      "precision": "range",
+      "phase": "uncertain",
+      "sortOrder": 9,
+      "evidence": [
+        {
+          "chapterId": "shiguochunqiu-v044",
+          "paragraphId": "shiguochunqiu-v044-p16",
+          "originalRevision": 1,
+          "originalSha256": "d75010e5944b6699f5f951b011d39f2d9f560228b0f93f825aac4fe44de8186d",
+          "excerpt": "越正月，武德軍將校吏民緇黄耆艾等列狀詣護軍使，請以節度使徐延瓊德政上聞，願勒碑紀，且以借留爲請。"
+        },
+        {
+          "chapterId": "shiguochunqiu-v044",
+          "paragraphId": "shiguochunqiu-v044-p16",
+          "originalRevision": 1,
+          "originalSha256": "d75010e5944b6699f5f951b011d39f2d9f560228b0f93f825aac4fe44de8186d",
+          "excerpt": "朕既俞其請矣，卿爲我摭其懿實，播無窮之聞，以塞民望。"
+        },
+        {
+          "chapterId": "new-v63",
+          "paragraphId": "new-v63-p25",
+          "originalRevision": 1,
+          "originalSha256": "c67fe60ea90c9167acb0bf04259bf096b925de6ae6df8ca186d5e14fd0e3d146",
+          "excerpt": "光天元年六月，建卒，年七十二。"
+        },
+        {
+          "chapterId": "new-v63",
+          "paragraphId": "new-v63-p25",
+          "originalRevision": 1,
+          "originalSha256": "c67fe60ea90c9167acb0bf04259bf096b925de6ae6df8ca186d5e14fd0e3d146",
+          "excerpt": "太子立，去「宗」名衍。"
+        },
+        {
+          "chapterId": "new-v63",
+          "paragraphId": "new-v63-p34",
+          "originalRevision": 1,
+          "originalSha256": "de42365053bde337e186dcc0e1a5172d2e08868c3f5cb86bfdf1aa766a77b67d",
+          "excerpt": "魏王繼岌至成都，衍君臣面縛輿櫬，出降于七里亭。"
+        },
+        {
+          "chapterId": "new-v63",
+          "paragraphId": "new-v63-p30",
+          "originalRevision": 1,
+          "originalSha256": "a7f748005c046e793370adaca5e310f81130ccbfbf9f9bc3d3557392041bbb32",
+          "excerpt": "乾德元年正月，祀天南郊，大赦，加尊號為聖德明孝皇帝。"
+        },
+        {
+          "chapterId": "shiguochunqiu-v044",
+          "paragraphId": "shiguochunqiu-v044-p16",
+          "originalRevision": 1,
+          "originalSha256": "d75010e5944b6699f5f951b011d39f2d9f560228b0f93f825aac4fe44de8186d",
+          "excerpt": "明孝皇帝受命之六年"
+        }
+      ],
+      "notes": [
+        "按颂碑所称请求及允诺保存，不据为碑已实际刻立或所有百姓一致支持；不覆盖《十在文》讥评和本传奢宅记事。",
+        "918—925只是王衍在位的西历外框，未确定本事的具体年、月、日，也不表示逐年持续。"
+      ],
+      "yearRange": {
+        "start": 918,
+        "end": 925
+      }
+    },
+    {
+      "id": "former-shu-xu-yanqiong-stele-private-pay-huayi-pavilion",
+      "title": "碑记捐俸于惠义寺建华严阁",
+      "summary": "郑艺碑文称徐延琼为皇帝祈寿，捐出自己的俸金，在惠义寺建华严大阁。",
+      "sourceDate": "承碑中降诞祈寿语，建阁未独记年月",
+      "year": null,
+      "precision": "undated",
+      "phase": "uncertain",
+      "sortOrder": 10,
+      "evidence": [
+        {
+          "chapterId": "shiguochunqiu-v044",
+          "paragraphId": "shiguochunqiu-v044-p16",
+          "originalRevision": 1,
+          "originalSha256": "d75010e5944b6699f5f951b011d39f2d9f560228b0f93f825aac4fe44de8186d",
+          "excerpt": "自捨俸金於惠義寺，搆華嚴大閣。"
+        }
+      ],
+      "notes": [
+        "俸金为其自捐；与碑下文倾公帑宴宾有别，鸣社不据作另一祭社日期。碑体颂美与其他记载并存。"
+      ]
+    },
+    {
+      "id": "former-shu-xu-yanqiong-stele-official-buildings-and-public-banquet-funds",
+      "title": "碑记修公府军卫、用公帑接宾",
+      "summary": "郑艺碑文记公府未完、军卫不称而加以修建，又称使者往来、驿馆宿饷，常用公帑丰盛招待宾客。",
+      "sourceDate": "碑中追述政事，工程和接宾未独年月",
+      "year": null,
+      "precision": "undated",
+      "phase": "uncertain",
+      "sortOrder": 11,
+      "evidence": [
+        {
+          "chapterId": "shiguochunqiu-v044",
+          "paragraphId": "shiguochunqiu-v044-p16",
+          "originalRevision": 1,
+          "originalSha256": "d75010e5944b6699f5f951b011d39f2d9f560228b0f93f825aac4fe44de8186d",
+          "excerpt": "向者公府未完，軍衛莫稱，於是載修輪奐，别創規模"
+        },
+        {
+          "chapterId": "shiguochunqiu-v044",
+          "paragraphId": "shiguochunqiu-v044-p16",
+          "originalRevision": 1,
+          "originalSha256": "d75010e5944b6699f5f951b011d39f2d9f560228b0f93f825aac4fe44de8186d",
+          "excerpt": "使車晝夜以交馳，候館往來而宿餉。每傾公帑，用飫賓筵。"
+        }
+      ],
+      "notes": [
+        "公府、军卫与锦水应圣桥西私第不能合并成同一工程；公帑不是其私人俸金，宴宾说法仍保碑文立场。"
       ]
     }
   ]

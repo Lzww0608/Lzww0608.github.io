@@ -16108,5 +16108,44 @@
         "excerpt": "及王衍嗣偽位，以其子嗣禋尚偽峨眉長公主，拜駙馬都尉。"
       }
     ]
+  },
+  {
+    "id": "former-shu-li-xun-li-shunxian-siblings",
+    "from": "former-shu-li-xun",
+    "to": "former-shu-li-shunxian",
+    "kind": "kinship",
+    "direction": "undirected",
+    "label": "兄妹（李珣为兄）",
+    "note": "只据本传明确的兄妹关系，不补父母、共同出生地或其他手足。",
+    "sources": [
+      {
+        "chapterId": "shiguochunqiu-v044",
+        "paragraphId": "shiguochunqiu-v044-p11",
+        "originalRevision": 1,
+        "originalSha256": "268a8a4c79f5b415c3faadbfac1f5087f98c798ce8e147f4fb6339bddacf15e1",
+        "excerpt": "李珣字德潤，梓州人，昭儀李舜弦之兄也。",
+        "title": "卷 44 · 前蜀文艺人物列传",
+        "url": "https://zh.wikisource.org/w/index.php?title=%E5%8D%81%E5%9C%8B%E6%98%A5%E7%A7%8B%2F%E5%8D%B7044&oldid=2440126"
+      }
+    ]
+  },
+  {
+    "id": "former-shu-wang-yan-li-xun-poetry-appreciation",
+    "from": "wang-yan-former-shu",
+    "to": "former-shu-li-xun",
+    "kind": "service",
+    "label": "欣赏词作",
+    "note": "这是文艺赏识，原段未记李珣受任官职、获赐财物或成为翰林。",
+    "sources": [
+      {
+        "chapterId": "shiguochunqiu-v044",
+        "paragraphId": "shiguochunqiu-v044-p11",
+        "originalRevision": 1,
+        "originalSha256": "268a8a4c79f5b415c3faadbfac1f5087f98c798ce8e147f4fb6339bddacf15e1",
+        "excerpt": "珣以小辭爲後主所賞，常製浣溪紗詞",
+        "title": "卷 44 · 前蜀文艺人物列传",
+        "url": "https://zh.wikisource.org/w/index.php?title=%E5%8D%81%E5%9C%8B%E6%98%A5%E7%A7%8B%2F%E5%8D%B7044&oldid=2440126"
+      }
+    ]
   }
 ]

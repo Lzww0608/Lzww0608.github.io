@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "scope": "current-archive",
+  "personId": "former-shu-li-xun",
+  "events": [
+    {
+      "id": "former-shu-li-xun-poetry-appreciated-and-circulated",
+      "title": "词作受王衍赏识，为词人传诵",
+      "summary": "本传记李珣的小词受到后主欣赏，并引《浣溪纱》词句，称词人互相传诵。",
+      "sourceDate": "后主时文艺记载，未独记赏识或传诵年月",
+      "year": null,
+      "precision": "range",
+      "phase": "uncertain",
+      "sortOrder": 1,
+      "evidence": [
+        {
+          "chapterId": "shiguochunqiu-v044",
+          "paragraphId": "shiguochunqiu-v044-p11",
+          "originalRevision": 1,
+          "originalSha256": "268a8a4c79f5b415c3faadbfac1f5087f98c798ce8e147f4fb6339bddacf15e1",
+          "excerpt": "珣以小辭爲後主所賞，常製浣溪紗詞，有“早爲不逢巫峽夜，那堪虚度錦江春”，詞家互相傳誦。"
+        },
+        {
+          "chapterId": "new-v63",
+          "paragraphId": "new-v63-p25",
+          "originalRevision": 1,
+          "originalSha256": "c67fe60ea90c9167acb0bf04259bf096b925de6ae6df8ca186d5e14fd0e3d146",
+          "excerpt": "光天元年六月，建卒，年七十二。"
+        },
+        {
+          "chapterId": "new-v63",
+          "paragraphId": "new-v63-p25",
+          "originalRevision": 1,
+          "originalSha256": "c67fe60ea90c9167acb0bf04259bf096b925de6ae6df8ca186d5e14fd0e3d146",
+          "excerpt": "太子立，去「宗」名衍。"
+        },
+        {
+          "chapterId": "new-v63",
+          "paragraphId": "new-v63-p34",
+          "originalRevision": 1,
+          "originalSha256": "de42365053bde337e186dcc0e1a5172d2e08868c3f5cb86bfdf1aa766a77b67d",
+          "excerpt": "魏王繼岌至成都，衍君臣面縛輿櫬，出降于七里亭。"
+        }
+      ],
+      "notes": [
+        "夜与夹注梦的异文保留；词句不据为本人实际出游或爱情经历。赏识不是任官。",
+        "918—925只是王衍在位的西历外框，未确定本事的具体年、月、日，也不表示逐年持续。",
+        "本范围只约束王衍赏词的时期，词人后来传诵未必限于同一在位期。"
+      ],
+      "yearRange": {
+        "start": 918,
+        "end": 925
+      }
+    },
+    {
+      "id": "former-shu-li-xun-qiongyao-collection",
+      "title": "著有《琼瑶集》",
+      "summary": "本传记李珣著《琼瑶集》若干卷。",
+      "sourceDate": "本传列著作，未记成书年月",
+      "year": null,
+      "precision": "undated",
+      "phase": "uncertain",
+      "sortOrder": 2,
+      "evidence": [
+        {
+          "chapterId": "shiguochunqiu-v044",
+          "paragraphId": "shiguochunqiu-v044-p11",
+          "originalRevision": 1,
+          "originalSha256": "268a8a4c79f5b415c3faadbfac1f5087f98c798ce8e147f4fb6339bddacf15e1",
+          "excerpt": "所著有瓊瑶集若干卷。"
+        }
+      ],
+      "notes": [
+        "卷数只作若干，不补确定卷数或现存情况。"
+      ]
+    },
+    {
+      "id": "former-shu-li-xun-yin-e-satirical-poems",
+      "title": "被诗友尹鹗嘲诗，书称声名受损",
+      "summary": "尹鹗传记二人友善，又说尹鹗性情滑稽，常以诗嘲李珣，使其名声受损。",
+      "sourceDate": "尹鹗传附记，未独年月",
+      "year": null,
+      "precision": "undated",
+      "phase": "uncertain",
+      "sortOrder": 3,
+      "evidence": [
+        {
+          "chapterId": "shiguochunqiu-v044",
+          "paragraphId": "shiguochunqiu-v044-p12",
+          "originalRevision": 1,
+          "originalSha256": "6b8d5c98e7ba1c4ed323536807359d81420e29ed16c3268a6d9cf7844820ca2f",
+          "excerpt": "工詩詞，與賓貢、李珣友善。珣本波斯之種，鶚性滑稽，常作詩嘲之，珣名爲頓損。"
+        }
+      ],
+      "notes": [
+        "名为顿损不是改名，友善与嘲讽并记，不据此另断绝交或具体嘲讽动机。"
+      ]
+    }
+  ]
+}

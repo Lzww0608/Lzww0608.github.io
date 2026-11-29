@@ -46,6 +46,42 @@ WU_MARRIAGE_FIXTURES = {
 HOUSEHOLD_FIXTURES = {**TANG_HOUSEHOLD_FIXTURES, **HAN_HOUSEHOLD_FIXTURES, **ZHOU_HOUSEHOLD_FIXTURES, **WU_MARRIAGE_FIXTURES}
 
 class SourceIntegrityTests(unittest.TestCase):
+
+    def test_sg44_keeps_source_title_author_and_entire_literary_body(self):
+        chapter_id = 'shiguochunqiu-v044'
+        catalog = json.loads((archive.ROOT / 'catalog.json').read_text())
+        raw_path = archive.ROOT / 'sources' / (chapter_id + '.json')
+        chapter_path = archive.ROOT / 'chapters' / (chapter_id + '.json')
+        self.assertEqual(hashlib.sha256(raw_path.read_bytes()).hexdigest(), 'f41bd256a8a5678e41999553b0ee9ea548fcf99fcfe9b5dac42b4e22be7ea30b')
+        self.assertEqual(hashlib.sha256(chapter_path.read_bytes()).hexdigest(), 'dc371f99df0c4f8ed02cc0535b5d9bc3a3907b0b132ab53016c8e21257b25190')
+        raw = json.loads(raw_path.read_text())
+        chapter = json.loads(chapter_path.read_text())
+        blocks = archive.source_blocks(raw, with_tags=True)
+        self.assertEqual(len(blocks), 23)
+        self.assertEqual(sum(len(text) for text, tag in blocks), 6490)
+        self.assertEqual([text for text, tag in blocks], [p['original'] for p in chapter['paragraphs']])
+        self.assertEqual(blocks[:3], [('十國春秋 卷四十四‧前蜀十 列傳', 'h1'), ('作者：吳任臣　清', 'p'), ('侯翮　王保晦　盧延讓　庾傳昌　楊義方　王仁裕　李珣　尹鶚　張蠙　牛嶠　牛希濟　趙蕤　鄭藝', 'h2')])
+        self.assertEqual([i + 1 for i, (_, tag) in enumerate(blocks) if tag.startswith('h')], [1, 3, 18])
+        self.assertEqual(archive.extract(raw['response']['parse']['text']['*'], with_tags=True), blocks[2:])
+        self.assertIn(chr(0xf08e8), chapter['paragraphs'][15]['original'])
+        self.assertIn(chr(0x23938), chapter['paragraphs'][15]['original'])
+        summary = next(c for c in catalog['chapters'] if c['id'] == chapter_id)
+        selected = next(c for c in archive.SPECS if c['id'] == chapter_id)
+        self.assertEqual(selected['subjects'], summary['subjects'])
+        self.assertEqual(summary['provenance']['revisionId'], 2440126)
+        self.assertEqual(next(b for b in archive.BOOKS if b['id'] == 'shiguochunqiu'), next(b for b in catalog['books'] if b['id'] == 'shiguochunqiu'))
+
+    def test_sg44_header_selection_rejects_parent_and_rendered_byte_drift(self):
+        raw = json.loads((archive.ROOT / 'sources/shiguochunqiu-v044.json').read_text())
+        changed_revision = json.loads(json.dumps(raw))
+        changed_revision['response']['parse']['revid'] += 1
+        with self.assertRaises(ValueError):
+            archive.source_blocks(changed_revision, with_tags=True)
+        changed_html = json.loads(json.dumps(raw))
+        changed_html['response']['parse']['text']['*'] += ' '
+        with self.assertRaises(ValueError):
+            archive.source_blocks(changed_html, with_tags=True)
+
     def test_jing_xiang_shared_biography_is_one_fixed_complete_source(self):
         chapter_id = 'old-v018'
         catalog = json.loads((archive.ROOT / 'catalog.json').read_text())

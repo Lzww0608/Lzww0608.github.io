@@ -887,12 +887,17 @@ SOURCE_HEADER_REGISTRATIONS = {
                    'headerSubject': '宋本紀下第三'},
     },
 }
+SOURCE_HEADER_REGISTRATIONS['shiguochunqiu-v044'] = {'id': 'shiguochunqiu-v044', 'bookId': 'shiguochunqiu', 'volume': 44, 'title': '卷 44 · 前蜀文艺人物列传', 'page': '十國春秋/卷044', 'fixedRevisionId': 2440126, 'pageid': 1095350, 'htmlSha256': 'd7e403ab701ed66d0129eec6bc09e62f8f2557d7198b5b6525656110e11b5e60', 'policy': {'kind': 'wikisource-bibliographic-center-v1', 'headerTitle': '十國春秋 卷四十四‧前蜀十 列傳', 'headerAuthor': '作者：吳任臣\u3000清'}}
+
 SOURCE_HEADER_NAVIGATION = {
     'songshu-v007': ['←', '本紀第六', '本紀第八', '→'],
     'songshu-v008': ['←', '本紀第七', '本紀第九', '→'],
     'songshu-v009': ['←', '本紀第八', '本紀第十', '→'],
     'songshu-v010': ['←', '本紀第九', '志第一', '→'],
 }
+
+
+SOURCE_HEADER_NAVIGATION['shiguochunqiu-v044'] = ['←', '卷四十三‧前蜀九', '卷四十五‧前蜀十一', '→']
 
 
 def source_header_registration(payload):
@@ -1001,6 +1006,54 @@ def source_modern_header_details(payload, policy):
                         (policy['headerSubject'], 'h3')] + body, body=body)
 
 
+def source_bibliographic_header_details(payload, policy):
+    if (source_header_registration(payload)['id'] != 'shiguochunqiu-v044'
+            or selected_source_header(payload) != policy):
+        raise ValueError('Bibliographic title requires its fixed source rendering')
+
+    def walk(node):
+        yield node
+        for child in node.children:
+            if isinstance(child, Node):
+                yield from walk(child)
+
+    def text(node):
+        if node.tag in ('img', 'script', 'style'):
+            raise ValueError('Unexpected element in substantive bibliographic title')
+        if node.tag == 'br':
+            return '\n'
+        return ''.join(text(child) if isinstance(child, Node) else child
+                       for child in node.children)
+
+    def normalize(value):
+        return re.sub(r' *\n *', '\n', re.sub(r'[\t\r\f\v ]+', ' ', value)).strip()
+
+    html = payload['response']['parse']['text']['*']
+    document = Document(html).root
+    headers = [n for n in walk(document) if n.attrs.get('id') == 'headerContainer']
+    if len(headers) != 1 or headers[0].tag != 'div':
+        raise ValueError('Selected bibliographic header container changed')
+    tables = [n for n in walk(headers[0]) if n.tag == 'table']
+    if len(tables) != 2:
+        raise ValueError('Selected bibliographic header tables changed')
+    cells = [n for n in walk(tables[0]) if n.tag == 'td']
+    if (len(cells) != 5
+            or not re.search(r'(?:^|;)\s*width\s*:\s*50%\s*(?:;|$)', cells[2].attrs.get('style', ''))
+            or normalize(text(cells[2])).split('\n') != [policy['headerTitle'], policy['headerAuthor']]):
+        raise ValueError('Selected bibliographic title or author changed')
+    if [normalize(text(n)) for n in cells[:2] + cells[3:]] != SOURCE_HEADER_NAVIGATION['shiguochunqiu-v044']:
+        raise ValueError('Selected bibliographic navigation changed')
+    if normalize(text(tables[1])):
+        raise ValueError('Unselected bibliographic secondary header content')
+    if any(n.tag == 'img' for n in walk(document)):
+        raise ValueError('Unselected image in fixed bibliographic source')
+    body = extract(html, with_tags=True)
+    if any(tag == 'td' for _, tag in body):
+        raise ValueError('Selected bibliographic title overlaps default source body')
+    return dict(blocks=[(policy['headerTitle'], 'h1'), (policy['headerAuthor'], 'p')] + body,
+                body=body)
+
+
 def source_header_details(payload):
     policy = selected_source_header(payload)
     if policy is None:
@@ -1008,6 +1061,8 @@ def source_header_details(payload):
     registration = source_header_registration(payload)
     if registration['id'] == 'nanshi-v003':
         return source_modern_header_details(payload, policy)
+    if registration['id'] == 'shiguochunqiu-v044':
+        return source_bibliographic_header_details(payload, policy)
 
     def walk(node):
         yield node
@@ -1330,7 +1385,10 @@ def capture(spec, previous=None):
         '古籍原作已属公版；维基文库的整理、标点与页面文本按 CC BY-SA 4.0 署名并以相同方式共享。底本、校勘与叙事差异请参照版本信息。',
     ]
     if source_header_selected:
-        notes.append('本卷另完整保存原页卷题、纪序、作者署名与独立帝号题；署名为页面题署层。父页修订与所保存的渲染文本已固定，页面所引模板及子页修订未逐一固定。')
+        if spec['id'] == 'shiguochunqiu-v044':
+            notes.append('本卷另保留来源页面表头的完整卷题和作者题署；作者栏属于页面编排层。所保存父页修订及渲染文本已固定，所引子页与模板版本未逐一固定。原页一处未识别字照存，不据上下文补改原字。')
+        else:
+            notes.append('本卷另完整保存原页卷题、纪序、作者署名与独立帝号题；署名为页面题署层。父页修订与所保存的渲染文本已固定，页面所引模板及子页修订未逐一固定。')
     if book['id'] == 'old': notes.append('《旧五代史》为辑佚本。正文保留《永乐大典》《册府元龟》等出处及整理者按语，不把夹注删作缺文。')
     if spec['id'] in {'old-v025', 'old-v026'}: notes.append('本卷记李克用及其先世、麾下人物与继承前后史事。李克用生前为晋王，武皇帝为后唐追尊，不表示其生前称帝。')
     if spec['id'] == 'tongjian-v262': notes.append('本页完整收录《资治通鉴》卷 262 的晚唐记事，补充吴国相关人物的早期材料。原书记年与西历年分别核验，不把邻段月日移给未明确纪日的婚家记载；其他已收卷见书籍目录，不表示全书已收录。')
@@ -1540,6 +1598,13 @@ for _h128_person, _h128_chapters in _H128_FAMILY_CHAPTERS.items():
     for _h128_spec in SPECS:
         if _h128_spec['id'] in _h128_chapters:
             _h128_spec['subjects'] = list(dict.fromkeys([*_h128_spec['subjects'], _h128_person]))
+
+
+SPECS.append({'id': 'shiguochunqiu-v044', 'bookId': 'shiguochunqiu', 'volume': 44, 'position': 44, 'title': '卷 44 · 前蜀文艺人物列传', 'page': '十國春秋/卷044', 'subjects': ['former-shu-li-shunxian', 'former-shu-li-xun', 'former-shu-song-guangsi', 'former-shu-tang-wenyi', 'former-shu-wang-jian-xu-shunsheng', 'former-shu-wang-jian-xu-yisheng', 'former-shu-xu-yanqiong', 'li-siyuan', 'shi-jingtang', 'wang-jian-former-shu', 'wang-yan-former-shu'], 'sourceLocalSubjectsOnly': True, 'fixedRevisionId': 2440126, 'minimumCharacters': 6490, 'minimumBlocks': 23, 'sourceHeader': {'kind': 'wikisource-bibliographic-center-v1', 'headerTitle': '十國春秋 卷四十四‧前蜀十 列傳', 'headerAuthor': '作者：吳任臣\u3000清'}})
+
+
+# Keep the reproducible source catalog in step with the archived SG44 volume.
+next(book for book in BOOKS if book['id'] == 'shiguochunqiu')['description'] += ' 另收卷 44 的前蜀文艺人物列传，完整保存正文、夹注、诗词与史论；该卷另保存来源页面卷题和作者题署。父页修订2440126及已存渲染文本固定，所引子页与模板修订未逐一固定，未识别字依原页保留。'
 
 
 def main():
