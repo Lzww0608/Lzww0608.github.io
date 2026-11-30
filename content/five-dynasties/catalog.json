@@ -170,6 +170,17 @@
       "url": "https://zh.wikisource.org/wiki/九國志"
     },
     {
+      "id": "shutaowu",
+      "title": "蜀梼杌",
+      "sourceTitle": "蜀檮杌",
+      "author": "北宋 · 张唐英撰",
+      "kind": "两蜀史 · 编年体",
+      "image": "",
+      "description": "现收卷上全文，保存前蜀编年、人物补叙与张唐英评论。原书记年、后妃称谓及徐氏姊妹生养封号的分歧分别保留；同作品异本仅供版本校读，不作为独立复证，不表示上下卷全书已收录。",
+      "defaultChapter": "shutaowu-v001",
+      "url": "https://zh.wikisource.org/wiki/%E8%9C%80%E6%AA%AE%E6%9D%8C"
+    },
+    {
       "id": "songshu",
       "title": "宋书",
       "sourceTitle": "宋書",
@@ -11762,6 +11773,61 @@
         "contributorsUrl": "https://zh.wikisource.org/w/index.php?title=%E5%8D%81%E5%9C%8B%E6%98%A5%E7%A7%8B%2F%E5%8D%B7047&action=history",
         "sourceSha256": "c05f367d372ebd0d9503e5a5c1a72752748b3a7781d96edcd36c54a246b13a57",
         "chapterSha256": "27d14bcec62039b27e165dfbdb5ed4f1421fa89daf08c528b76cf98ecec859ea"
+      }
+    },
+    {
+      "id": "shutaowu-v001",
+      "bookId": "shutaowu",
+      "volume": 1,
+      "position": 1,
+      "title": "卷上 · 前蜀记事",
+      "subjects": [
+        "an-zhongba",
+        "duan-ning",
+        "former-shu-han-zhao",
+        "former-shu-he-kang-daughter",
+        "former-shu-jiechou",
+        "former-shu-li-yuxiao",
+        "former-shu-pan-zaiying",
+        "former-shu-song-guangbao",
+        "former-shu-song-guangpu",
+        "former-shu-song-guangsi",
+        "former-shu-tang-daoxi",
+        "former-shu-tian-lingzi",
+        "former-shu-wang-chenggang-daughter",
+        "former-shu-wang-chengxiu",
+        "former-shu-wang-chengxiu-yan",
+        "former-shu-wang-jian-xu-shunsheng",
+        "former-shu-wang-jian-xu-yisheng",
+        "former-shu-wang-jian-zhou",
+        "former-shu-xu-yanqiong",
+        "former-shu-yan-gui",
+        "former-shu-yan-zunmei",
+        "guo-chongtao",
+        "kang-yanxiao",
+        "li-cunxu",
+        "li-jiji",
+        "li-siyuan",
+        "li-yan-youzhou",
+        "wang-jian-former-shu",
+        "wang-yan-former-shu",
+        "wang-yanzhang",
+        "zhu-wen",
+        "zhu-youzhen"
+      ],
+      "scope": "full",
+      "paragraphCount": 23,
+      "characterCount": 10539,
+      "provenance": {
+        "pageTitle": "蜀檮杌/卷上",
+        "sourceUrl": "https://zh.wikisource.org/w/index.php?title=%E8%9C%80%E6%AA%AE%E6%9D%8C%2F%E5%8D%B7%E4%B8%8A&oldid=335078",
+        "revisionId": 335078,
+        "fetchedAt": "2026-11-29T23:41:25.426272+00:00",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "contributorsUrl": "https://zh.wikisource.org/w/index.php?title=%E8%9C%80%E6%AA%AE%E6%9D%8C%2F%E5%8D%B7%E4%B8%8A&action=history",
+        "sourceSha256": "291086e10b1db1464c61c6ffa4b78f9126e8fefa05cd16c048a9c18e85533b90",
+        "chapterSha256": "8ba2c3c041d8997b431515b1f5502c8eeb77cc84c96fae37599ab3ee1a8e39d9"
       }
     }
   ]

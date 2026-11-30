@@ -35,6 +35,7 @@ BOOKS = [
     dict(id='nantangjinshi', title='南唐近事', sourceTitle='南唐近事', author='北宋 · 郑文宝撰', kind='史料笔记', image='', description='现收卷 2 全文，保留轶事、夹注及来源标点，不表示全书已收录。传闻与人物评论按来源理解，宜与其他史料对读。', defaultChapter='nantangjinshi-v002'),
     dict(id='quantangwen', title='全唐文', sourceTitle='全唐文', author='徐铉（本卷撰文者）', kind='诗文总集 · 碑铭', image='', description='现收卷 884 全文，含徐铉所撰碑铭；本卷撰文者与总集编纂身份分开，保留正文、铭文、夹注及来源标点，不表示全书已收录。碑文所述褒赠及家世按其文体与来源分别核验。', defaultChapter='quantangwen-v884'),
     dict(id='jiuguozhi', title='九国志', sourceTitle='九國志', author='北宋 · 路振撰', kind='十国史 · 纪传体', image='', description='现收卷 2 的吴国人物列传及卷 6 的前蜀提要、人物列传；卷 6 另完整保存卷题、提要与原页异文，不表示全书已收录。原作者北宋路振，今本经清周梦棠据《永乐大典》重辑；后出编排层、同源引书及婚家身份异说分别理解。', defaultChapter='jiuguozhi-v002'),
+    {'id': 'shutaowu', 'title': '蜀梼杌', 'sourceTitle': '蜀檮杌', 'author': '北宋 · 张唐英撰', 'kind': '两蜀史 · 编年体', 'image': '', 'description': '现收卷上全文，保存前蜀编年、人物补叙与张唐英评论。原书记年、后妃称谓及徐氏姊妹生养封号的分歧分别保留；同作品异本仅供版本校读，不作为独立复证，不表示上下卷全书已收录。', 'defaultChapter': 'shutaowu-v001'},
 ]
 SOUTHERN_SPECS = json.loads((ROOT.parent / 'southern-northern/source-specs.json').read_text(encoding='utf-8'))
 if SOUTHERN_SPECS.get('schemaVersion') != 1:
@@ -1719,6 +1720,11 @@ SOURCE_HEADER_NAVIGATION['shiguochunqiu-v047'] = ['←', '卷四十六‧前蜀�
 SPECS.append({'id': 'shiguochunqiu-v047', 'bookId': 'shiguochunqiu', 'volume': 47, 'title': '卷 47 · 前蜀僧道人物列传', 'page': '十國春秋/卷047', 'fixedRevisionId': 2438861, 'position': 47, 'subjects': ['wang-jian-former-shu', 'qian-liu', 'gao-jixing', 'wang-yan-former-shu', 'li-siyuan'], 'sourceLocalSubjectsOnly': True, 'minimumCharacters': 4253, 'minimumBlocks': 15, 'sourceHeader': {'kind': 'wikisource-bibliographic-center-v2', 'headerTitle': '十國春秋 卷四十七‧前蜀十三 列傳', 'headerAuthor': '作者：吳任臣\u3000清'}})
 SOUTHERN_TANG_COMPLETE_NOTES['shiguochunqiu-v047'] = ['完整保存《十国春秋》所选卷的卷题、作者题署、两处列名题行、正文、夹注和诗文；作者栏属于来源页面编排层。', '古籍原作已属公版；维基文库整理文本按 CC BY-SA 4.0 署名并以相同方式共享。', '父页修订2438861与已保存渲染文本固定；所引Page子页和模板修订未逐一固定。疑字、缺字、异文与神异叙事依原文保留，不把同作品别本当独立复证。已收其他卷见目录，不表示全书已收录。']
 next(book for book in BOOKS if book['id'] == 'shiguochunqiu')['description'] += ' 另收卷47前蜀僧道人物列传，完整保存卷题、作者题署、两处列名题行、正文、夹注与诗文；父页修订2438861与已存渲染文本固定，子页和模板未逐一固定。本卷女仙、诗题歌伎及未具名群体依原段语境辨明，未知身份保留不确定性。'
+
+
+# Complete fixed upper volume; source variants remain separate and no broad surname attribution is inferred.
+SPECS.append({'id': 'shutaowu-v001', 'bookId': 'shutaowu', 'volume': 1, 'position': 1, 'title': '卷上 · 前蜀记事', 'page': '蜀檮杌/卷上', 'subjects': ['an-zhongba', 'duan-ning', 'former-shu-han-zhao', 'former-shu-he-kang-daughter', 'former-shu-jiechou', 'former-shu-li-yuxiao', 'former-shu-pan-zaiying', 'former-shu-song-guangbao', 'former-shu-song-guangpu', 'former-shu-song-guangsi', 'former-shu-tang-daoxi', 'former-shu-tian-lingzi', 'former-shu-wang-chenggang-daughter', 'former-shu-wang-chengxiu', 'former-shu-wang-chengxiu-yan', 'former-shu-wang-jian-xu-shunsheng', 'former-shu-wang-jian-xu-yisheng', 'former-shu-wang-jian-zhou', 'former-shu-xu-yanqiong', 'former-shu-yan-gui', 'former-shu-yan-zunmei', 'guo-chongtao', 'kang-yanxiao', 'li-cunxu', 'li-jiji', 'li-siyuan', 'li-yan-youzhou', 'wang-jian-former-shu', 'wang-yan-former-shu', 'wang-yanzhang', 'zhu-wen', 'zhu-youzhen'], 'sourceLocalSubjectsOnly': True, 'fixedRevisionId': 335078, 'minimumCharacters': 10539, 'minimumBlocks': 23})
+SOUTHERN_TANG_COMPLETE_NOTES['shutaowu-v001'] = ['完整保存《蜀檮杌》卷上卷题、正文、引语及张唐英按语和评论；不表示卷下或全书已经收录。', '据维基文库标准页面父页修订335078及所保存渲染字节整理；所引模板与子页版本未逐一固定。古籍原作公版，维基文库整理文本依CC BY-SA 4.0署名并以相同方式共享。', '本书原有纪年叙次、妃后称谓、姊妹生养与封号、疑字均照存。与《十国春秋》等作品的分歧分别理解，不以同源转引作独立复证。', '史家褒贬、所引使节文书、谶说和神异记载保留各自层次；宫人群体不拆造个人，建议或未成婚配不写成实行。']
 
 def main():
     # The physical archive keeps its historical path and all existing IDs.

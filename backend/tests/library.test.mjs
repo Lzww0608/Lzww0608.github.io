@@ -12,7 +12,7 @@ test('the archive has verified source hashes, complete emperor and Li Keyong ann
     assert.equal(chapter.paragraphs.length, summary.paragraphCount, chapter.id);
     assert.equal(chapter.paragraphs.reduce((sum, paragraph) => sum + [...paragraph.original].length, 0), summary.characterCount, chapter.id);
   }
-  assert.deepEqual(catalog.books.map(book => book.id), ['old', 'new', 'tongjian', 'quewen', 'shibu', 'chunqiu', 'huiyao', 'beimeng', 'kaoyi', 'shiguochunqiu', 'nantanglu', 'nantangma', 'nantangjinshi', 'quantangwen', 'jiuguozhi', 'songshu', 'nanshi']);
+  assert.deepEqual(catalog.books.map(book => book.id), ['old', 'new', 'tongjian', 'quewen', 'shibu', 'chunqiu', 'huiyao', 'beimeng', 'kaoyi', 'shiguochunqiu', 'nantanglu', 'nantangma', 'nantangjinshi', 'quantangwen', 'jiuguozhi', 'shutaowu', 'songshu', 'nanshi']);
   const emperors = JSON.parse(readFileSync(new URL('../../content/five-dynasties/emperors.json', import.meta.url), 'utf8')).people;
   assert.equal(emperors.length, 14);
   for (const person of emperors) {
@@ -25,6 +25,7 @@ test('the archive has verified source hashes, complete emperor and Li Keyong ann
   assert.deepEqual(catalog.chapters.filter(c => c.bookId === 'new').map(c => c.volume).sort((a,b) => a-b), [...Array.from({length:20},(_,i)=>i+1),21,22,23,25,32,35,36,39,41,43,44,45,46,51,54,...Array.from({length:10},(_,i)=>61+i)]);
   assert.deepEqual(catalog.chapters.filter(c => c.bookId === 'tongjian').map(c => c.volume).sort((a,b) => a-b), [262, ...Array.from({ length: 29 }, (_, i) => 266 + i)]);
   assert.deepEqual(catalog.chapters.filter(c => c.bookId === 'jiuguozhi').map(c => c.id), ['jiuguozhi-v002', 'jiuguozhi-v006']);
+  assert.deepEqual(catalog.chapters.filter(c => c.bookId === 'shutaowu').map(c => c.id), ['shutaowu-v001']);
   assert.deepEqual(catalog.chapters.filter(c => c.bookId === 'shiguochunqiu').map(c => c.volume).sort((a, b) => a - b), [1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 77]);
   assert.ok(chapters.every(c => c.scope === 'full' && c.paragraphs.every(p => p.translation === null)));
   assert.ok(chapters.find(c => c.id === 'old-v001').paragraphs.some(p => p.original.includes('永樂大典')));

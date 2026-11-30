@@ -35,7 +35,26 @@
           "excerpt": "徐淑妃爲翊聖皇太妃"
         }
       ],
-      "notes": []
+      "notes": [],
+      "variants": [
+        {
+          "label": "《蜀梼杌》淑妃册翊圣太妃",
+          "sourceDate": "书末追叙王衍即位时，未独纪月日",
+          "summary": "卷上称淑妃为徐氏姊，后册翊圣太妃；不把本书次序与其他书次女或妹的说法拼为同一排行。",
+          "notes": [
+            "本段未独载实际册尊日，不套前文月份。"
+          ],
+          "evidence": [
+            {
+              "chapterId": "shutaowu-v001",
+              "paragraphId": "shutaowu-v001-p22",
+              "originalRevision": 1,
+              "originalSha256": "d2dcb115d87df8e8c148eac2b61b7142b739c0b92223fcdd0f2762d601a459ab",
+              "excerpt": "及建入城，聞有姿色，納於後房。姊生彭王，妹生衍。建即位，姊為淑妃，妹為貴妃，耕為驃騎大將軍。衍即位，冊貴妃為順聖太后，淑妃為翊聖太妃。"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "former-shu-wang-jian-xu-yisheng-mountain-prayers-and-poems",
@@ -72,6 +91,32 @@
       "notes": [
         "与明年赴洛途中天回驿赋诗分为不同事件，不挪用旧诗事件编号或改其926年。",
         "太后涕泣止行、被宗弼劫迁的主句不自动分配给太妃；诗中帝子也不另证明生母关系。"
+      ],
+      "variants": [
+        {
+          "label": "《蜀梼杌》谒像游山并记天回诗",
+          "sourceDate": "咸康元年九月游青城段",
+          "summary": "太妃、太后谒王建像及道观寺院，各有唱和，回到天回驿又赋诗；太妃诗以梦魂仍在青城及江山反看出行为意。",
+          "notes": [
+            "不把两位女性的诗互换作者，不由宫人毕从补造具名名单。"
+          ],
+          "evidence": [
+            {
+              "chapterId": "shutaowu-v001",
+              "paragraphId": "shutaowu-v001-p22",
+              "originalRevision": 1,
+              "originalSha256": "d2dcb115d87df8e8c148eac2b61b7142b739c0b92223fcdd0f2762d601a459ab",
+              "excerpt": "九月，衍與母同禱青城山。宮人畢從，皆衣雲霞之衣。衍自製《甘州詞》，令宮人歌之，其詞哀怨，聞者悽愴。衍至青城，住旬日，設醮祈福。太妃、太后謁建鑄像，及丈人觀、玄都觀、金華宮、丹景山至德寺，各有所唱和，詩刻於石。次至彭州，幸陽平化，漢州三學山，夜看聖燈，亦各賦詩。回至天回驛，各又賦詩。太后詩曰：「周游靈境散幽情，千里江山喜得行。所恨風光看未足，却驅金翠入龜城。」太妃詩曰：「翠驛江亭近蜀京，夢魂猶是在青城。此來出看江山景，却被江山看出行。」"
+            },
+            {
+              "chapterId": "shutaowu-v001",
+              "paragraphId": "shutaowu-v001-p22",
+              "originalRevision": 1,
+              "originalSha256": "d2dcb115d87df8e8c148eac2b61b7142b739c0b92223fcdd0f2762d601a459ab",
+              "excerpt": "及建入城，聞有姿色，納於後房。姊生彭王，妹生衍。建即位，姊為淑妃，妹為貴妃，耕為驃騎大將軍。衍即位，冊貴妃為順聖太后，淑妃為翊聖太妃。"
+            }
+          ]
+        }
       ]
     },
     {
@@ -112,7 +157,33 @@
           "excerpt": "明年，李繼曮等部送入洛，行至天回驛，太妃與太后賦詩，悽惋不可聽聞。"
         }
       ],
-      "notes": []
+      "notes": [],
+      "variants": [
+        {
+          "label": "《蜀梼杌》天回诗置于青城返程",
+          "sourceDate": "咸康元年九月游青城后返至天回驿",
+          "summary": "本书太妃天回诗承接游山返程，区别于既有来源赴洛途中叙次，保留原诗及封号。",
+          "notes": [
+            "同诗不同叙次不自动当作两次独立写作，也不倒改原有年表年份。"
+          ],
+          "evidence": [
+            {
+              "chapterId": "shutaowu-v001",
+              "paragraphId": "shutaowu-v001-p22",
+              "originalRevision": 1,
+              "originalSha256": "d2dcb115d87df8e8c148eac2b61b7142b739c0b92223fcdd0f2762d601a459ab",
+              "excerpt": "九月，衍與母同禱青城山。宮人畢從，皆衣雲霞之衣。衍自製《甘州詞》，令宮人歌之，其詞哀怨，聞者悽愴。衍至青城，住旬日，設醮祈福。太妃、太后謁建鑄像，及丈人觀、玄都觀、金華宮、丹景山至德寺，各有所唱和，詩刻於石。次至彭州，幸陽平化，漢州三學山，夜看聖燈，亦各賦詩。回至天回驛，各又賦詩。太后詩曰：「周游靈境散幽情，千里江山喜得行。所恨風光看未足，却驅金翠入龜城。」太妃詩曰：「翠驛江亭近蜀京，夢魂猶是在青城。此來出看江山景，却被江山看出行。」"
+            },
+            {
+              "chapterId": "shutaowu-v001",
+              "paragraphId": "shutaowu-v001-p22",
+              "originalRevision": 1,
+              "originalSha256": "d2dcb115d87df8e8c148eac2b61b7142b739c0b92223fcdd0f2762d601a459ab",
+              "excerpt": "及建入城，聞有姿色，納於後房。姊生彭王，妹生衍。建即位，姊為淑妃，妹為貴妃，耕為驃騎大將軍。衍即位，冊貴妃為順聖太后，淑妃為翊聖太妃。"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "former-shu-wang-jian-xu-yisheng-xu-aunt-execution",
@@ -182,6 +253,30 @@
             }
           ],
           "year": 908
+        },
+        {
+          "label": "《蜀梼杌》以姊为淑妃",
+          "sourceDate": "书末追叙王建入城及即位，未独纪月日",
+          "summary": "本书以生彭王之姊为淑妃，王衍即位后册翊圣太妃；与主传次女、其他来源德妃等说分列。",
+          "notes": [
+            "如据既有彭王宗鼎身份桥，同卷又称褚姬生宗鼎，母系异述不能消去。"
+          ],
+          "evidence": [
+            {
+              "chapterId": "shutaowu-v001",
+              "paragraphId": "shutaowu-v001-p22",
+              "originalRevision": 1,
+              "originalSha256": "d2dcb115d87df8e8c148eac2b61b7142b739c0b92223fcdd0f2762d601a459ab",
+              "excerpt": "及建入城，聞有姿色，納於後房。姊生彭王，妹生衍。建即位，姊為淑妃，妹為貴妃，耕為驃騎大將軍。衍即位，冊貴妃為順聖太后，淑妃為翊聖太妃。"
+            },
+            {
+              "chapterId": "shutaowu-v001",
+              "paragraphId": "shutaowu-v001-p5",
+              "originalRevision": 1,
+              "originalSha256": "339ebdb8d2f75bde4072eac6f8d06155426a8f33cebae2c134f0fcc30e90ff4d",
+              "excerpt": "建十一子：馬姬生宗仁，白姬生宗懿，宋姬生宗輅，陳姬生宗智、宗時，喬姬生宗傑，褚姬生宗鼎、宗澤、宗平，徐姬生宗衍。"
+            }
+          ]
         }
       ]
     },
