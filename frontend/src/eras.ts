@@ -41,7 +41,7 @@ const bookEras: Readonly<Record<BookId, EraId>> = {
   old: 'five-dynasties', new: 'five-dynasties', tongjian: 'five-dynasties', quewen: 'five-dynasties',
   shibu: 'five-dynasties', chunqiu: 'five-dynasties', huiyao: 'five-dynasties', beimeng: 'five-dynasties',
   kaoyi: 'five-dynasties', shiguochunqiu: 'five-dynasties', nantanglu: 'five-dynasties', nantangma: 'five-dynasties',
-  nantangjinshi: 'five-dynasties', quantangwen: 'five-dynasties', jiuguozhi: 'five-dynasties', shutaowu: 'five-dynasties',
+  nantangjinshi: 'five-dynasties', quantangwen: 'five-dynasties', jiuguozhi: 'five-dynasties', shutaowu: 'five-dynasties', wuguogushi: 'five-dynasties',
   songshu: 'southern-northern', nanshi: 'southern-northern',
 };
 export function eraForChapter(chapter: Pick<ChapterSummary, 'id' | 'bookId'>): EraId {

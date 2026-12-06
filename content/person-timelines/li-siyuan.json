@@ -3009,7 +3009,9 @@
         }
       ],
       "notes": [
-        "上书者是王宗寿，明宗是嘉纳、授官、追封及准葬者；十八丧不是明宗亲自收殓，也不补死亡完整名单。"
+        "上书者是王宗寿，明宗是嘉纳、授官、追封及准葬者；十八丧不是明宗亲自收殓，也不补死亡完整名单。",
+        "新源无独年、葬地与十八丧数，不消除旧天成二／三年异说、不另造第二次葬事；王锴等归蜀葬未获允与宗寿公礼葬获许分别保留，不补两请求的先后。",
+        "顺圣公是王衍封号，不与其生母顺圣太后合为一人。"
       ],
       "yearRange": {
         "start": 927,
@@ -3051,6 +3053,34 @@
               "originalRevision": 1,
               "originalSha256": "d2dcb115d87df8e8c148eac2b61b7142b739c0b92223fcdd0f2762d601a459ab",
               "excerpt": "天成三年，衍舊臣王宗壽上表乞改葬。明宗下詔，追封為順正公，以諸侯禮葬於長安南三趙村。"
+            }
+          ]
+        },
+        {
+          "label": "五国故事同书顺圣、顺正异字",
+          "sourceDate": "蜀亡后宗寿至洛请葬；本段无独年",
+          "summary": "卷首称唐明宗追封顺圣公，正文称宗寿至洛请以公礼葬衍、朝廷因追封顺正公，出葬时宗寿步从。同书顺圣／顺正并存；正文只称朝廷，明宗具名见卷首，不补独立封葬日。",
+          "evidence": [
+            {
+              "chapterId": "wuguogushi-v001",
+              "paragraphId": "wuguogushi-v001-p14",
+              "originalRevision": 1,
+              "originalSha256": "30b565dad4d2259d0cfeef8e0c850af1a9f98076fe47d35d759fe89d90e4333c",
+              "excerpt": "後主衍〈歸降，唐明宗追封順聖公。〉"
+            },
+            {
+              "chapterId": "wuguogushi-v001",
+              "paragraphId": "wuguogushi-v001-p37",
+              "originalRevision": 1,
+              "originalSha256": "d669cc679d82812cf97f8427d5ec82dc236ab3e1d7c720437165e7532a4191e8",
+              "excerpt": "及蜀亾，宗壽至洛，表請以公禮葬衍。朝廷因追封衍爲順正公。出葬之日，宗壽步從之。"
+            },
+            {
+              "chapterId": "shiguochunqiu-v041",
+              "paragraphId": "shiguochunqiu-v041-p9",
+              "originalRevision": 1,
+              "originalSha256": "44cf595efcd97a50577f72d750f13221f7b3b3b898fbaa25e533a432f077c6cd",
+              "excerpt": "鍇與諸臣上表乞後主骸骨，歸葬蜀山，有云：“生爲萬乘之君，死在匹夫之手。”不允。"
             }
           ]
         }

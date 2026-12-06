@@ -46,7 +46,26 @@
       ],
       "phase": "rule",
       "precision": "year",
-      "sortOrder": 2
+      "sortOrder": 2,
+      "variants": [
+        {
+          "label": "五国故事简记知祥死、昶嗣位",
+          "sourceDate": "知祥称帝才七月而终，昶嗣位；本段无独即位日",
+          "summary": "本书以知祥称帝才七个月而终、其子昶承位相接，只补继承叙次，不替代主证监国、王处回与赵季良先拥立后发丧或沿用明德的细节。",
+          "evidence": [
+            {
+              "chapterId": "wuguogushi-v001",
+              "paragraphId": "wuguogushi-v001-p39",
+              "originalRevision": 1,
+              "originalSha256": "74783b5191b52d53af29ab67f474125dfb188f083c45ece787d4b71b9191861c",
+              "excerpt": "知祥僭號纔七月而終，其子昶嗣僞位。"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "七月在本句是历时，不直接作为孟昶即位月份；迁新宫在同宫数年之后，另存未年事迹，不压入934即位当月。"
+      ]
     },
     {
       "id": "meng-chang-kill-renhan",
@@ -235,9 +254,33 @@
           ],
           "year": 965,
           "summary": "旧史记寻册封楚王、是年秋卒，新史记先封秦国公、七日而卒后追封楚王；不拼成同一确日或先后。"
+        },
+        {
+          "label": "五国故事卷首分封秦国公、死后追楚王",
+          "sourceDate": "归朝封秦国公，薨后追封；本条无独年月",
+          "summary": "本书卷首作归朝封秦国公，薨后追封楚王、谥恭孝。与新史先秦后追楚的阶段对应；旧史先封楚王及秋卒的叙法仍分源保留。",
+          "evidence": [
+            {
+              "chapterId": "wuguogushi-v001",
+              "paragraphId": "wuguogushi-v001-p17",
+              "originalRevision": 1,
+              "originalSha256": "fd156d9c0c508646a7bdcc589b144cae47b2502297f332493699d296f05ebda5",
+              "excerpt": "後主昶。〈歸朝封秦國公。薨，追封楚王，諡曰恭孝。〉"
+            },
+            {
+              "chapterId": "wuguogushi-v001",
+              "paragraphId": "wuguogushi-v001-p39",
+              "originalRevision": 1,
+              "originalSha256": "74783b5191b52d53af29ab67f474125dfb188f083c45ece787d4b71b9191861c",
+              "excerpt": "然仁道至大，元鑒孔昭，及歸皇朝，終吉天命。遠視李氏，近觀王衍，禍福之道，葢相方焉。"
+            }
+          ]
         }
       ],
-      "sortOrder": 9
+      "sortOrder": 9,
+      "notes": [
+        "本条无七日、季节、死因或母亲绝食的新证；正文善终、天命是作者判断，不能据之排定自然死因或否定异说。"
+      ]
     },
     {
       "id": "meng-chang-move-shu",
@@ -376,6 +419,50 @@
         "start": 962,
         "end": 963
       }
+    },
+    {
+      "id": "meng-chang-new-palace-selection-and-surprise-marriages",
+      "title": "与母同宫后迁新宫，书载选女与惊婚",
+      "summary": "本书记孟昶承位后与母后同宫数年，随后迁新宫；宫广而选民间有姿色女子，引至后苑亲择，佳者亦赐诸王，其余放去。民间惧搜选，急求媒嫁女，书称惊婚。母后本段未具名，保留封闭归属而不合前蜀徐氏。",
+      "year": null,
+      "sourceDate": "承位后同宫数年、迁新宫之后；本段无独年月",
+      "precision": "undated",
+      "phase": "uncertain",
+      "sortOrder": 16,
+      "evidence": [
+        {
+          "chapterId": "wuguogushi-v001",
+          "paragraphId": "wuguogushi-v001-p39",
+          "originalRevision": 1,
+          "originalSha256": "74783b5191b52d53af29ab67f474125dfb188f083c45ece787d4b71b9191861c",
+          "excerpt": "昶尚年少，乃與其母后同宮數年餘，遂遷新宮而居。以其宮宇稍廣，乃選民閒女子有殊色者充之。及有司引至後苑，昶親選擇佳者，亦賜諸王，餘則縱去。而民閒懼其搜選，皆立求媒伐而嫁之，謂之「驚㛰」焉。"
+        }
+      ],
+      "notes": [
+        "不能把搜选女子全部写成孟昶后妃，也不把佳者赐诸王造作已知个人婚配；数年不折算唯一西历年。"
+      ]
+    },
+    {
+      "id": "meng-chang-maternal-frugality-and-capital-clemency",
+      "title": "奉母诫节用，书载多矜减死刑",
+      "summary": "本书称孟昶母后历过征伐艰难而慈俭，常诫孟昶以保福寿；昶能禀受，寝具、盥漱器用从俭，决死刑多有矜减。母诫、孟昶节用与决狱分别记，不写成母亲发布减刑令或全国大赦。",
+      "year": null,
+      "sourceDate": "母后教诫及在位日常综述；本段无独年月",
+      "precision": "undated",
+      "phase": "uncertain",
+      "sortOrder": 17,
+      "evidence": [
+        {
+          "chapterId": "wuguogushi-v001",
+          "paragraphId": "wuguogushi-v001-p39",
+          "originalRevision": 1,
+          "originalSha256": "74783b5191b52d53af29ab67f474125dfb188f083c45ece787d4b71b9191861c",
+          "excerpt": "昶之母后卽後唐積慶公主之從車也，嘗在并州，累從征伐，備歴艱難，由是頗務慈儉，常戒昶以固福壽爲懷。而昶亦能稟之，寢處惟紫羅帳、紫碧綾帷褥而已，無加錦繡之飾。至於盥漱之具，亦但用銀，兼以黑漆木器耳。每決死刑，多所矜減。而儉止一身，仁唯容惡，乃匹夫之小節耳。"
+        }
+      ],
+      "notes": [
+        "本书称母后为后唐积庆公主从车，不是积庆公主本人，亦不直接证明积庆即琼华福庆。作者俭止一身、仁唯容恶是该书批评，不改作本轮统一评价；数事非同一天。"
+      ]
     }
   ]
 }

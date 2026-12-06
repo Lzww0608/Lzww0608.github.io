@@ -7614,8 +7614,8 @@
     "from": "wu-yang-xingmi-wife-zhu",
     "to": "wu-zhu-yanshou",
     "kind": "kinship",
-    "label": "姊弟",
-    "note": "本国／奉国是同书传本校读，不补朱温亲族关系。",
+    "label": "姊弟／兄妹（分源）",
+    "note": "新史及《十国春秋》称杨行密妻朱氏为朱延寿姊，《五国故事》则称朱延寿为其妻兄；亲属长幼按来源并列，不补同母。本国／奉国仍为同书传本校读，不补朱温亲族关系。",
     "sources": [
       {
         "chapterId": "shiguochunqiu-v004",
@@ -7632,6 +7632,14 @@
         "originalSha256": "2f65dbb390403c19baa029d7a226055d5cb57e9fece642e3711d94dbe60e682f",
         "excerpt": "延壽者，行密夫人朱氏之弟也。",
         "title": "《新五代史》卷 61 · 吴世家第一"
+      },
+      {
+        "chapterId": "wuguogushi-v001",
+        "paragraphId": "wuguogushi-v001-p18",
+        "originalRevision": 1,
+        "originalSha256": "706f3ae5db9c0f2f9747b975264b41e11cc7378531527a72dae52712df124d11",
+        "excerpt": "行密之妻兄朱延壽",
+        "title": "《五国故事》卷上 · 吴、南唐与两蜀记事"
       }
     ]
   },
@@ -9581,9 +9589,9 @@
     "id": "zhu-yanshou-elder-and-younger-sisters",
     "from": "wu-yang-xingmi-wife-zhu",
     "to": "wu-zhu-yanshou-sister-jia-kuanghao-wife",
-    "kind": "kinship",
-    "label": "姊妹",
-    "note": "十国春秋称杨行密妻朱氏为朱延寿姊，九国志称贾铎子匡浩所娶为朱延寿妹，据具体同一兄弟辨认两位姊妹；不补同母关系，不把两人的婚配或结局合并。",
+    "kind": "comparison",
+    "label": "亲属称谓对读（同异未定）",
+    "note": "新史、《十国春秋》称杨行密妻为朱延寿姊，《九国志》称贾匡浩妻为朱延寿妹，《五国故事》却称朱延寿为杨行密妻兄。本项仅比较两条婚家记录中的亲属称谓，不再据姊、妹直接认定已证为两位姊妹；自然身份同异未定。保留既有婚家身份与各自婚配，不强并、不补改嫁，也不推同母。",
     "sources": [
       {
         "chapterId": "shiguochunqiu-v004",
@@ -9600,8 +9608,17 @@
         "originalSha256": "c317c5fd8dd7bc095619a9e0addc58c8d08037187c7ef5042502d95592ef35e1",
         "excerpt": "鐸乃請盟，延壽以妹妻其子匡浩，行密復授鐸左監門衛將軍。",
         "title": "《九国志》 · 卷 2 · 吴人物列传"
+      },
+      {
+        "chapterId": "wuguogushi-v001",
+        "paragraphId": "wuguogushi-v001-p18",
+        "originalRevision": 1,
+        "originalSha256": "706f3ae5db9c0f2f9747b975264b41e11cc7378531527a72dae52712df124d11",
+        "excerpt": "行密之妻兄朱延壽",
+        "title": "《五国故事》卷上 · 吴、南唐与两蜀记事"
       }
-    ]
+    ],
+    "direction": "undirected"
   },
   {
     "id": "cao-yun-unnamed-wife-marriage",
@@ -12471,7 +12488,7 @@
     "to": "wang-yan-former-shu",
     "kind": "kinship",
     "label": "生母与子",
-    "note": "本传称其子郑王即后主，新史明母徐贤妃。 《蜀梼杌》以生衍之徐氏与贵妃、顺圣太后相接，保其本书封号和长幼叙法，不改他书原字。",
+    "note": "本传称其子郑王即后主，新史明母徐贤妃。 《蜀梼杌》以生衍之徐氏与贵妃、顺圣太后相接，保其本书封号和长幼叙法，不改他书原字。 《五国故事》本段只称母后等，补与既有母后身份相关的出游叙法，不将等字展开为每处两徐同游；生母身份仍依据原有具名主证，不以这段泛称独立证明生育。",
     "sources": [
       {
         "title": "《十国春秋》 · 卷 38 · 前蜀后妃宗室列传",
@@ -12500,6 +12517,15 @@
         "paragraphId": "shutaowu-v001-p22",
         "title": "《蜀梼杌》卷上",
         "excerpt": "及建入城，聞有姿色，納於後房。姊生彭王，妹生衍。建即位，姊為淑妃，妹為貴妃，耕為驃騎大將軍。衍即位，冊貴妃為順聖太后，淑妃為翊聖太妃。"
+      },
+      {
+        "chapterId": "wuguogushi-v001",
+        "paragraphId": "wuguogushi-v001-p36",
+        "title": "《五国故事》 · 卷上",
+        "url": "https://zh.wikisource.org/w/index.php?title=五國故事/卷上&oldid=2516086",
+        "originalRevision": 1,
+        "originalSha256": "bc892647c6dc355a6a6d1690dc97fb350da84fbb456ddfd7c8748b04f7b92c94",
+        "excerpt": "衍之末年，率其母后等同幸青城，至成都山上清宮。隨駕宮人皆衣畫雲霞，道服。衍自製《甘州曲辭》，親與宮人唱之曰：「畫羅裙，能結束，稱腰身。桺眉桃臉不勝春，薄𡡾足精神，可惜許淪落，在風塵。」宮人皆應聲而和之。衍之本意以神仙而在凡塵耳。後衍降中原，宮妓多淪落人閒，始驗其語。"
       }
     ]
   },
@@ -16879,6 +16905,276 @@
         "paragraphId": "shutaowu-v001-p22",
         "title": "《蜀梼杌》卷上",
         "excerpt": "及建入城，聞有姿色，納於後房。姊生彭王，妹生衍。建即位，姊為淑妃，妹為貴妃，耕為驃騎大將軍。衍即位，冊貴妃為順聖太后，淑妃為翊聖太妃。"
+      }
+    ]
+  },
+  {
+    "id": "wu-zhu-jin-yao-wuguo-role-record",
+    "from": "zhu-jin-yanzhou",
+    "to": "wu-zhu-jin-yao-wuguo-source-role",
+    "kind": "kinship",
+    "direction": "undirected",
+    "label": "爱姬称谓（来源联系）",
+    "note": "仅记本书爱姬与荐酒，不据称谓确证与其他女子同异或补参与杀人。",
+    "sources": [
+      {
+        "chapterId": "wuguogushi-v001",
+        "paragraphId": "wuguogushi-v001-p21",
+        "title": "《五国故事》 · 卷上",
+        "url": "https://zh.wikisource.org/w/index.php?title=五國故事/卷上&oldid=2516086",
+        "originalRevision": 1,
+        "originalSha256": "95e1a8d0368d57fb415a56d205371038b6afb741536b6cdf7e1cbfbb01d3846e",
+        "excerpt": "瑾大設宴以待之，出愛姬姚氏薦酒，乃獻名馬。"
+      }
+    ]
+  },
+  {
+    "id": "wu-zhu-jin-zhike-wuguo-role-record",
+    "from": "zhu-jin-yanzhou",
+    "to": "wu-zhu-jin-zhike-wuguo-source-role",
+    "kind": "service",
+    "direction": "undirected",
+    "label": "遣知客记载（来源联系）",
+    "note": "知客性别未明，本边不改为妾室或宫女。",
+    "sources": [
+      {
+        "chapterId": "wuguogushi-v001",
+        "paragraphId": "wuguogushi-v001-p21",
+        "title": "《五国故事》 · 卷上",
+        "url": "https://zh.wikisource.org/w/index.php?title=五國故事/卷上&oldid=2516086",
+        "originalRevision": 1,
+        "originalSha256": "95e1a8d0368d57fb415a56d205371038b6afb741536b6cdf7e1cbfbb01d3846e",
+        "excerpt": "瑾與知訓有通家之好，嘗使知客詣知訓之第。知訓纔二十餘，頗以聲色爲務，而潛與知客通，取其所佩綃巾。知客懼，歸以告瑾，瑾頗銜之。"
+      }
+    ]
+  },
+  {
+    "id": "li-bian-night-wife-wuguo-role-record",
+    "from": "li-bian",
+    "to": "nantang-zhigao-night-attending-wife-wuguo-source-role",
+    "kind": "kinship",
+    "direction": "undirected",
+    "label": "新妇称谓（来源联系）",
+    "note": "只按本书妻子称谓联接，不表示刚成婚或已确定为其他具名妻子。",
+    "sources": [
+      {
+        "chapterId": "wuguogushi-v001",
+        "paragraphId": "wuguogushi-v001-p22",
+        "title": "《五国故事》 · 卷上",
+        "url": "https://zh.wikisource.org/w/index.php?title=五國故事/卷上&oldid=2516086",
+        "originalRevision": 1,
+        "originalSha256": "df4faeb3f2022377c073ee8ccdd73ecb4180c2313762a791dff5a48a32901053",
+        "excerpt": "徐溫嘗入覲，知誥密聞於楊氏曰：「溫雖臣之父，忠孝有素，而節鎭入覲，無以兵仗自從之例，請以臣父爲始。」乃命溫悉去兵仗而入。旣洎知誥之第，侍奉彌謹。初更睡覺，見有侍於牀前者，問之。曰：「知誥。」溫因遣其休息，知誥不退。及再寤，又見之，乃曰：「汝自有政事，不當如此，以廢公家之務。」知誥乃退。及溫中夕而興，又見一女子侍立，問之。曰：「知誥新婦。」亦勞而遣之。"
+      }
+    ]
+  },
+  {
+    "id": "wu-xu-wen-night-wife-wuguo-attendance",
+    "from": "wu-xu-wen",
+    "to": "nantang-zhigao-night-attending-wife-wuguo-source-role",
+    "kind": "service",
+    "direction": "undirected",
+    "label": "夜侍、慰遣（来源联系）",
+    "note": "原段徐温醒后见女子侍立、问而得答，随后慰劳遣退；不将此记为徐温配偶或女官册授。",
+    "sources": [
+      {
+        "chapterId": "wuguogushi-v001",
+        "paragraphId": "wuguogushi-v001-p22",
+        "title": "《五国故事》 · 卷上",
+        "url": "https://zh.wikisource.org/w/index.php?title=五國故事/卷上&oldid=2516086",
+        "originalRevision": 1,
+        "originalSha256": "df4faeb3f2022377c073ee8ccdd73ecb4180c2313762a791dff5a48a32901053",
+        "excerpt": "徐溫嘗入覲，知誥密聞於楊氏曰：「溫雖臣之父，忠孝有素，而節鎭入覲，無以兵仗自從之例，請以臣父爲始。」乃命溫悉去兵仗而入。旣洎知誥之第，侍奉彌謹。初更睡覺，見有侍於牀前者，問之。曰：「知誥。」溫因遣其休息，知誥不退。及再寤，又見之，乃曰：「汝自有政事，不當如此，以廢公家之務。」知誥乃退。及溫中夕而興，又見一女子侍立，問之。曰：「知誥新婦。」亦勞而遣之。"
+      }
+    ]
+  },
+  {
+    "id": "wu-yang-meng-zhou-daughter-wuguo-marriage",
+    "from": "wu-yang-meng",
+    "to": "wu-yang-meng-zhou-ben-daughter-wuguo-source-role",
+    "kind": "kinship",
+    "direction": "undirected",
+    "label": "妇翁所证婚家（来源联系）",
+    "note": "周本被称为妇翁，保存女方婚家身份；不与和州遇害妻自动合并，也不判必为第二妻。",
+    "sources": [
+      {
+        "chapterId": "wuguogushi-v001",
+        "paragraphId": "wuguogushi-v001-p25",
+        "title": "《五国故事》 · 卷上",
+        "url": "https://zh.wikisource.org/w/index.php?title=五國故事/卷上&oldid=2516086",
+        "originalRevision": 1,
+        "originalSha256": "f6b340156e9c6e0fd312f41ad278e31442fd910742bd0abb24cbf134c8f56e23",
+        "excerpt": "濛聞將有禪讓，遂殺監守者，與其下二馳赴廬江，指周本。〈本時爲廬江節帥，卽濛之婦翁也。〉"
+      }
+    ]
+  },
+  {
+    "id": "wu-zhou-ben-daughter-wuguo-parent",
+    "from": "wu-zhou-ben",
+    "to": "wu-yang-meng-zhou-ben-daughter-wuguo-source-role",
+    "kind": "kinship",
+    "direction": "undirected",
+    "label": "父女称谓（来源联系）",
+    "note": "只据妇翁关系登记父女，不补女方名、生母、婚期或行动。",
+    "sources": [
+      {
+        "chapterId": "wuguogushi-v001",
+        "paragraphId": "wuguogushi-v001-p25",
+        "title": "《五国故事》 · 卷上",
+        "url": "https://zh.wikisource.org/w/index.php?title=五國故事/卷上&oldid=2516086",
+        "originalRevision": 1,
+        "originalSha256": "f6b340156e9c6e0fd312f41ad278e31442fd910742bd0abb24cbf134c8f56e23",
+        "excerpt": "濛聞將有禪讓，遂殺監守者，與其下二馳赴廬江，指周本。〈本時爲廬江節帥，卽濛之婦翁也。〉"
+      }
+    ]
+  },
+  {
+    "id": "li-bian-dream-wife-wuguo-role-record",
+    "from": "li-bian",
+    "to": "nantang-zhigao-dream-wife-wuguo-source-role",
+    "kind": "kinship",
+    "direction": "undirected",
+    "label": "夫人问梦（来源联系）",
+    "note": "问梦、劝求善解与同席依本书；不据此确定王氏或宋氏，不与夜侍新妇合一。",
+    "sources": [
+      {
+        "chapterId": "wuguogushi-v001",
+        "paragraphId": "wuguogushi-v001-p26",
+        "title": "《五国故事》 · 卷上",
+        "url": "https://zh.wikisource.org/w/index.php?title=五國故事/卷上&oldid=2516086",
+        "originalRevision": 1,
+        "originalSha256": "350f3a6bed7f521a40470ac200a62c9c46f1b1ea75e8d565888d4adc6650d40c",
+        "excerpt": "知誥在相府，嘗一日不悅。其夫人問之。知誥乃告曰：「夜夢不吉，以是爲憂耳。」夫人曰：「夢無吉凶，在人諼之耳。有善諼者，請召之，庶解憂慮。」知誥因出廳事，俄見周宗於庭下，乃謂曰：「我昨夢過順天門，俄而仆地，非凶邪？」宗亟拜，賀曰：「此明公宜令人䇿立也。」知誥大悅，及宗入內室，與夫人同席而飲。後使宗知鹽鐵職務，家遂大富，官至侍中焉。"
+      }
+    ]
+  },
+  {
+    "id": "li-yu-zhou-wuguo-role-record",
+    "from": "li-yu",
+    "to": "nantang-li-yu-beloved-zhou-wuguo-source-role",
+    "kind": "kinship",
+    "direction": "undirected",
+    "label": "爱姬对酌（来源联系）",
+    "note": "本书未分大小周；不把内人染碧分派给该称谓，不因封号差别断为第三个自然人。",
+    "sources": [
+      {
+        "chapterId": "wuguogushi-v001",
+        "paragraphId": "wuguogushi-v001-p33",
+        "title": "《五国故事》 · 卷上",
+        "url": "https://zh.wikisource.org/w/index.php?title=五國故事/卷上&oldid=2516086",
+        "originalRevision": 1,
+        "originalSha256": "8f4d49042fa859db38dcf4ce06c3532df546721867c6a7bdd71dd73d0200bfc0",
+        "excerpt": "又於花閒設綵畫小木亭子，纔容二座。煜與愛姬周氏對酌於其中。如是數處。"
+      }
+    ]
+  },
+  {
+    "id": "later-tang-jiqing-qionghua-source-comparison",
+    "from": "later-tang-jiqing-princess-wuguo-source-role",
+    "to": "tang-princess-qionghua",
+    "kind": "comparison",
+    "direction": "undirected",
+    "label": "积庆、琼华称谓对读，同异未定",
+    "note": "《五国故事》称孟昶母后为积庆公主从车；旧史称母李氏随知祥妻琼华长公主入蜀，新史明记琼华改封福庆。保存这组相关婚家与称谓线索，但未见积庆与琼华／福庆直接同一身份桥，不能据此断定同人、异人或新封授。母后与公主仍分为两个角色，不补公主父系或孟昶亲属关系。",
+    "sources": [
+      {
+        "chapterId": "wuguogushi-v001",
+        "paragraphId": "wuguogushi-v001-p39",
+        "title": "《五国故事》 · 卷上",
+        "url": "https://zh.wikisource.org/w/index.php?title=五國故事/卷上&oldid=2516086",
+        "originalRevision": 1,
+        "originalSha256": "74783b5191b52d53af29ab67f474125dfb188f083c45ece787d4b71b9191861c",
+        "excerpt": "昶之母后卽後唐積慶公主之從車也，嘗在并州，累從征伐，備歴艱難，由是頗務慈儉，常戒昶以固福壽爲懷。"
+      },
+      {
+        "chapterId": "old-v136",
+        "paragraphId": "old-v136-p13",
+        "title": "《旧五代史》 · 卷 136 · 僭伪列传（前蜀、后蜀）",
+        "url": "https://zh.wikisource.org/w/index.php?title=%E8%88%8A%E4%BA%94%E4%BB%A3%E5%8F%B2%2F%E5%8D%B7136&oldid=2692157",
+        "originalRevision": 1,
+        "originalSha256": "690886a1edc6033cd65c61ab09e4ea0c088e866470ff7761b428d64590ef0551",
+        "excerpt": "母李氏，本莊宗之嬪御，以賜知祥。唐天祐十六年，歲在己卯，十一月十四日，生昶於太原。及知祥鎮蜀，昶與其母從知祥妻瓊華長公主同入於蜀。"
+      },
+      {
+        "chapterId": "new-v64",
+        "paragraphId": "new-v64-p12",
+        "title": "《新五代史》 · 卷64 · 后蜀世家",
+        "url": "https://zh.wikisource.org/w/index.php?title=%E6%96%B0%E4%BA%94%E4%BB%A3%E5%8F%B2%2F%E5%8D%B764&oldid=1674692",
+        "originalRevision": 1,
+        "originalSha256": "ed4b85f9d5f2bccbb2c1f3b760adf459529f5a4a0296aa0f59584bc91f7444cc",
+        "excerpt": "是秋，明宗改封瓊華公主為福慶長公主，有司言前世公主受封，皆未出降，無遣使就藩冊命之儀。詔有司草具新儀，乃遣祕書監劉岳為冊使。岳行至鳳翔，聞知祥反，乃旋。"
+      }
+    ]
+  },
+  {
+    "id": "wu-zhu-jin-yao-singer-source-comparison",
+    "from": "wu-zhu-jin-yao-wuguo-source-role",
+    "to": "wu-zhu-jin-farewell-singer-source-role",
+    "kind": "comparison",
+    "direction": "undirected",
+    "label": "同宴称谓对读，同异未定",
+    "note": "本书姚氏荐酒，他书未名宠妓献歌，旧史另称桃氏。同类辞别宴可对读，具体角色同异未证；本边不是已证同人、别名或已证不同人。",
+    "sources": [
+      {
+        "chapterId": "wuguogushi-v001",
+        "paragraphId": "wuguogushi-v001-p21",
+        "title": "《五国故事》 · 卷上",
+        "url": "https://zh.wikisource.org/w/index.php?title=五國故事/卷上&oldid=2516086",
+        "originalRevision": 1,
+        "originalSha256": "95e1a8d0368d57fb415a56d205371038b6afb741536b6cdf7e1cbfbb01d3846e",
+        "excerpt": "瑾大設宴以待之，出愛姬姚氏薦酒，乃獻名馬。"
+      },
+      {
+        "chapterId": "tongjian-v270",
+        "paragraphId": "tongjian-v270-p38",
+        "title": "《资治通鉴》 · 卷 270 · 后梁纪5",
+        "originalRevision": 1,
+        "originalSha256": "9badca997e5b3ec2f91beb43bd897a4a1b1411541bc2026159fd2e808fbbd69c",
+        "excerpt": "寵妓有絕色。知訓過別瑾，瑾置酒，自捧觴，出寵妓使歌，以所愛馬為壽，知訓大喜。"
+      },
+      {
+        "chapterId": "shiguochunqiu-v008",
+        "paragraphId": "shiguochunqiu-v008-p3",
+        "title": "《十国春秋》 · 卷 8",
+        "originalRevision": 1,
+        "originalSha256": "85aec116bcd874aafc75cb33b052a66897366754dc60b3c3ba62cf6181252327",
+        "excerpt": "明日，知訓過瑾謝，瑾復置酒自捧觴，命寵妓以歌侑酒，且獻所愛馬爲壽。"
+      }
+    ]
+  },
+  {
+    "id": "wu-zhu-jin-zhike-envoy-source-comparison",
+    "from": "wu-zhu-jin-zhike-wuguo-source-role",
+    "to": "wu-zhu-jin-envoy-concubine-source-role",
+    "kind": "comparison",
+    "direction": "undirected",
+    "label": "遣候叙法对读，同异未定",
+    "note": "本书知客未明性别，通鉴家妓强欲私之与春秋爱妾强通之分别保存；本边不使本书知客自动成为女性、妾室或姚氏。",
+    "sources": [
+      {
+        "chapterId": "wuguogushi-v001",
+        "paragraphId": "wuguogushi-v001-p21",
+        "title": "《五国故事》 · 卷上",
+        "url": "https://zh.wikisource.org/w/index.php?title=五國故事/卷上&oldid=2516086",
+        "originalRevision": 1,
+        "originalSha256": "95e1a8d0368d57fb415a56d205371038b6afb741536b6cdf7e1cbfbb01d3846e",
+        "excerpt": "瑾與知訓有通家之好，嘗使知客詣知訓之第。知訓纔二十餘，頗以聲色爲務，而潛與知客通，取其所佩綃巾。知客懼，歸以告瑾，瑾頗銜之。"
+      },
+      {
+        "chapterId": "tongjian-v270",
+        "paragraphId": "tongjian-v270-p38",
+        "title": "《资治通鉴》 · 卷 270 · 后梁纪5",
+        "originalRevision": 1,
+        "originalSha256": "9badca997e5b3ec2f91beb43bd897a4a1b1411541bc2026159fd2e808fbbd69c",
+        "excerpt": "平盧節度使、同平章事、諸道副都統朱瑾遣家妓通候問於知訓，知訓強欲私之，瑾已不平。"
+      },
+      {
+        "chapterId": "shiguochunqiu-v008",
+        "paragraphId": "shiguochunqiu-v008-p3",
+        "title": "《十国春秋》 · 卷 8",
+        "originalRevision": 1,
+        "originalSha256": "85aec116bcd874aafc75cb33b052a66897366754dc60b3c3ba62cf6181252327",
+        "excerpt": "常以月旦遣愛妾候知訓，知訓強通之，妾歸自訴，瑾殊不平，屢勸高祖誅徐氏以去國患，高祖不能爲。"
       }
     ]
   }

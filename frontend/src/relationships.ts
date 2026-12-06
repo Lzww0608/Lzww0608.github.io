@@ -12,7 +12,7 @@ import southernEmperorRelationships from '../../content/person-relationships/sou
 import southernEmperorContext from '../../content/person-relationships/southern-emperors-context.json' with { type: 'json' };
 import type { HistoryPerson } from './types.ts';
 
-export type RelationshipKind = 'kinship' | 'adoption' | 'service' | 'conflict' | 'succession';
+export type RelationshipKind = 'kinship' | 'adoption' | 'service' | 'conflict' | 'succession' | 'comparison';
 
 export interface RelationshipNode {
   id: string;
@@ -48,6 +48,7 @@ export const relationshipKindLabels: Readonly<Record<RelationshipKind, string>> 
   service: '任职与往来',
   conflict: '冲突与交恶',
   succession: '君位交接',
+  comparison: '身份与称谓对读',
 };
 
 export function buildRelationshipNodes(

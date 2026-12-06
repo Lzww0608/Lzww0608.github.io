@@ -201,6 +201,17 @@
       "description": "现收卷1—3宋本纪及卷14宋宗室及诸王下完整文本，保留所收卷原页题署、标题、正文与史论，不表示全书已收录。",
       "url": "https://zh.wikisource.org/wiki/南史",
       "defaultChapter": "nanshi-v001"
+    },
+    {
+      "id": "wuguogushi",
+      "title": "五国故事",
+      "sourceTitle": "五國故事",
+      "author": "北宋 · 佚名",
+      "kind": "十国史料笔记",
+      "image": "",
+      "description": "现收卷上，记吴、南唐、前蜀和后蜀相关史事，完整保留卷题、作者及版本题署、正文、夹注和卷末题记。不同帝号、称谓、日期及梦兆传闻按来源分层，不表示全书两卷已收录。",
+      "defaultChapter": "wuguogushi-v001",
+      "url": "https://zh.wikisource.org/wiki/%E4%BA%94%E5%9C%8B%E6%95%85%E4%BA%8B"
     }
   ],
   "chapters": [
@@ -11828,6 +11839,51 @@
         "contributorsUrl": "https://zh.wikisource.org/w/index.php?title=%E8%9C%80%E6%AA%AE%E6%9D%8C%2F%E5%8D%B7%E4%B8%8A&action=history",
         "sourceSha256": "291086e10b1db1464c61c6ffa4b78f9126e8fefa05cd16c048a9c18e85533b90",
         "chapterSha256": "8ba2c3c041d8997b431515b1f5502c8eeb77cc84c96fae37599ab3ee1a8e39d9"
+      }
+    },
+    {
+      "id": "wuguogushi-v001",
+      "bookId": "wuguogushi",
+      "volume": 1,
+      "position": 1,
+      "title": "卷上 · 吴、南唐与两蜀记事",
+      "subjects": [
+        "chai-rong",
+        "former-shu-han-zhao",
+        "former-shu-pan-zaiying",
+        "former-shu-wang-jian-xu-shunsheng",
+        "guo-wei",
+        "li-bian",
+        "li-cunxu",
+        "li-jing-southern-tang",
+        "li-siyuan",
+        "li-yan-youzhou",
+        "li-yu",
+        "meng-chang",
+        "meng-zhixiang",
+        "song-qiqiu",
+        "wang-jian-former-shu",
+        "wang-yan-former-shu",
+        "wu-yang-xingmi-wife-zhu",
+        "yang-longyan",
+        "yang-pu",
+        "yang-wo",
+        "yang-xingmi",
+        "zhu-wen"
+      ],
+      "scope": "full",
+      "paragraphCount": 40,
+      "characterCount": 6352,
+      "provenance": {
+        "pageTitle": "五國故事/卷上",
+        "sourceUrl": "https://zh.wikisource.org/w/index.php?title=%E4%BA%94%E5%9C%8B%E6%95%85%E4%BA%8B%2F%E5%8D%B7%E4%B8%8A&oldid=2516086",
+        "revisionId": 2516086,
+        "fetchedAt": "2026-12-02T17:54:05.679636+00:00",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "contributorsUrl": "https://zh.wikisource.org/w/index.php?title=%E4%BA%94%E5%9C%8B%E6%95%85%E4%BA%8B%2F%E5%8D%B7%E4%B8%8A&action=history",
+        "sourceSha256": "0a0e87f181babd4dfcbb208a644aedef766b917b1299128d67226e1822391402",
+        "chapterSha256": "790662fb5db23fa4c32cf7ef9d88c96376bcca9bcbd1de3ecc9bd079edd353f2"
       }
     }
   ]

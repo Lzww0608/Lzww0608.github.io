@@ -920,6 +920,17 @@ SOURCE_HEADER_NAVIGATION['shiguochunqiu-v036'] = ['←', '卷三十五‧前蜀�
 SOURCE_HEADER_REGISTRATIONS['shiguochunqiu-v042'] = {'id': 'shiguochunqiu-v042', 'bookId': 'shiguochunqiu', 'volume': 42, 'title': '卷 42 · 前蜀列传八', 'page': '十國春秋/卷042', 'fixedRevisionId': 2440168, 'pageid': 1095348, 'htmlSha256': '4bb2fa27391a2128e0ddeddd011982795fb79110957d3fb30525dd1dbaba875a', 'policy': {'kind': 'wikisource-bibliographic-center-v2', 'headerTitle': '十國春秋 卷四十二‧前蜀八 列傳', 'headerAuthor': '作者：吳任臣\u3000清'}}
 SOURCE_HEADER_NAVIGATION['shiguochunqiu-v042'] = ['←', '卷四十一‧前蜀七', '卷四十三‧前蜀九', '→']
 
+SOURCE_HEADER_REGISTRATIONS['wuguogushi-v001'] = {
+    'id': 'wuguogushi-v001', 'bookId': 'wuguogushi', 'volume': 1,
+    'title': '卷上 · 吴、南唐与两蜀记事', 'page': '五國故事/卷上',
+    'fixedRevisionId': 2516086, 'pageid': 1188769,
+    'htmlSha256': 'b682d84a4a183b90ba92fdf432dcd1c94956abde4f630226cc566f0a43d772c6',
+    'policy': {'kind': 'wikisource-bibliographic-edition-v1',
+               'headerTitle': '五國故事卷上', 'headerAuthor': '作者：佚名　北宋',
+               'headerEdition': '劍光閣鈔本開雕'},
+}
+
+
 def source_header_registration(payload):
     parsed = payload.get('response', {}).get('parse', {})
     matches = [record for record in SOURCE_HEADER_REGISTRATIONS.values()
@@ -1133,11 +1144,77 @@ def source_bibliographic_chrome_header_details(payload, policy):
                 body=body)
 
 
+def source_bibliographic_edition_details(payload, policy):
+    # This fixed edition has an author line and a separate edition statement;
+    # neither the navigation nor the copyright footer is historical正文.
+    if (source_header_registration(payload)['id'] != 'wuguogushi-v001'
+            or selected_source_header(payload) != policy):
+        raise ValueError('Unregistered bibliographic edition header')
+
+    def walk(node):
+        yield node
+        for child in node.children:
+            if isinstance(child, Node):
+                yield from walk(child)
+
+    def text(node):
+        if node.tag in {'img', 'script', 'style'}:
+            raise ValueError('Unexpected element in selected edition header')
+        if node.tag == 'br':
+            return '\n'
+        return ''.join(text(child) if isinstance(child, Node) else child
+                       for child in node.children)
+
+    def normalize(value):
+        return re.sub(r' *\n *', '\n', re.sub(r'[\t\r\f\v ]+', ' ', value)).strip()
+
+    html = payload['response']['parse']['text']['*']
+    document = Document(html).root
+    headers = [node for node in walk(document) if node.attrs.get('id') == 'headerContainer']
+    if len(headers) != 1 or headers[0].tag != 'div':
+        raise ValueError('Selected edition header container changed')
+    header = headers[0]
+    tables = [node for node in walk(header) if node.tag == 'table']
+    if len(tables) != 2:
+        raise ValueError('Selected edition header tables changed')
+    if any(isinstance(child, Node) and child not in tables
+           or isinstance(child, str) and child.strip() for child in header.children):
+        raise ValueError('Unselected content in edition header')
+    cells = [node for node in walk(tables[0]) if node.tag == 'td']
+    if (len(cells) != 5
+            or not re.search(r'(?:^|;)\s*width\s*:\s*50%\s*(?:;|$)', cells[2].attrs.get('style', ''))
+            or normalize(text(cells[2])).split('\n') != [policy['headerTitle'], policy['headerAuthor']]):
+        raise ValueError('Selected edition title or author changed')
+    if [normalize(text(node)) for node in cells[:2] + cells[3:]] != ['←', '訂誤', '卷下', '→']:
+        raise ValueError('Selected edition navigation changed')
+    edition = [node for node in walk(tables[1]) if node.tag == 'td']
+    if len(edition) != 1 or normalize(text(edition[0])) != policy['headerEdition']:
+        raise ValueError('Selected edition statement changed')
+
+    def check_body(node):
+        if node is header or excluded(node):
+            return
+        if node.tag == 'img':
+            raise ValueError('Unselected image in retained edition body')
+        for child in node.children:
+            if isinstance(child, Node):
+                check_body(child)
+
+    check_body(document)
+    body = extract(html, with_tags=True)
+    if len(body) != 37 or any(tag == 'td' for _, tag in body):
+        raise ValueError('Fixed edition body shape changed')
+    return dict(blocks=[(policy['headerTitle'], 'h1'), (policy['headerAuthor'], 'p'),
+                        (policy['headerEdition'], 'p')] + body, body=body)
+
+
 def source_header_details(payload):
     policy = selected_source_header(payload)
     if policy is None:
         raise ValueError('Source header requires explicit selection')
     registration = source_header_registration(payload)
+    if registration['id'] == 'wuguogushi-v001':
+        return source_bibliographic_edition_details(payload, policy)
     if registration['id'] == 'nanshi-v003':
         return source_modern_header_details(payload, policy)
     if registration['id'] in {'shiguochunqiu-v044', 'shiguochunqiu-v042', 'shiguochunqiu-v047'}:
@@ -1352,6 +1429,16 @@ def source_blocks(payload, with_tags=False):
     selection = payload.get('selection', {})
     if not isinstance(selection, dict):
         raise ValueError('Invalid source selection')
+    # Unlike legacy sources, this registered edition deliberately retains three
+    # header blocks. Losing the explicit selection must never drop those blocks
+    # by silently using the body-only extractor, even in direct heading reads.
+    registered = SOURCE_HEADER_REGISTRATIONS['wuguogushi-v001']
+    parsed = payload.get('response', {}).get('parse', {})
+    requires_edition_header = (parsed.get('title') == registered['page']
+                               or parsed.get('pageid') == registered['pageid']
+                               or parsed.get('revid') == registered['fixedRevisionId'])
+    if requires_edition_header and 'sourceHeader' not in selection:
+        raise ValueError('Registered edition source requires its explicit header selection')
     if 'sourceHeader' in selection:
         blocks = source_header_details(payload)['blocks']
         return blocks if with_tags else [text for text, _ in blocks]
@@ -1725,6 +1812,12 @@ next(book for book in BOOKS if book['id'] == 'shiguochunqiu')['description'] += 
 # Complete fixed upper volume; source variants remain separate and no broad surname attribution is inferred.
 SPECS.append({'id': 'shutaowu-v001', 'bookId': 'shutaowu', 'volume': 1, 'position': 1, 'title': '卷上 · 前蜀记事', 'page': '蜀檮杌/卷上', 'subjects': ['an-zhongba', 'duan-ning', 'former-shu-han-zhao', 'former-shu-he-kang-daughter', 'former-shu-jiechou', 'former-shu-li-yuxiao', 'former-shu-pan-zaiying', 'former-shu-song-guangbao', 'former-shu-song-guangpu', 'former-shu-song-guangsi', 'former-shu-tang-daoxi', 'former-shu-tian-lingzi', 'former-shu-wang-chenggang-daughter', 'former-shu-wang-chengxiu', 'former-shu-wang-chengxiu-yan', 'former-shu-wang-jian-xu-shunsheng', 'former-shu-wang-jian-xu-yisheng', 'former-shu-wang-jian-zhou', 'former-shu-xu-yanqiong', 'former-shu-yan-gui', 'former-shu-yan-zunmei', 'guo-chongtao', 'kang-yanxiao', 'li-cunxu', 'li-jiji', 'li-siyuan', 'li-yan-youzhou', 'wang-jian-former-shu', 'wang-yan-former-shu', 'wang-yanzhang', 'zhu-wen', 'zhu-youzhen'], 'sourceLocalSubjectsOnly': True, 'fixedRevisionId': 335078, 'minimumCharacters': 10539, 'minimumBlocks': 23})
 SOUTHERN_TANG_COMPLETE_NOTES['shutaowu-v001'] = ['完整保存《蜀檮杌》卷上卷题、正文、引语及张唐英按语和评论；不表示卷下或全书已经收录。', '据维基文库标准页面父页修订335078及所保存渲染字节整理；所引模板与子页版本未逐一固定。古籍原作公版，维基文库整理文本依CC BY-SA 4.0署名并以相同方式共享。', '本书原有纪年叙次、妃后称谓、姊妹生养与封号、疑字均照存。与《十国春秋》等作品的分歧分别理解，不以同源转引作独立复证。', '史家褒贬、所引使节文书、谶说和神异记载保留各自层次；宫人群体不拆造个人，建议或未成婚配不写成实行。']
+
+
+# Fixed upper-volume source; only locally verified identities are chapter subjects.
+BOOKS.append({'id': 'wuguogushi', 'title': '五国故事', 'sourceTitle': '五國故事', 'author': '北宋 · 佚名', 'kind': '十国史料笔记', 'image': '', 'description': '现收卷上，记吴、南唐、前蜀和后蜀相关史事，完整保留卷题、作者及版本题署、正文、夹注和卷末题记。不同帝号、称谓、日期及梦兆传闻按来源分层，不表示全书两卷已收录。', 'defaultChapter': 'wuguogushi-v001', 'url': 'https://zh.wikisource.org/wiki/%E4%BA%94%E5%9C%8B%E6%95%85%E4%BA%8B'})
+SPECS.append({'id': 'wuguogushi-v001', 'bookId': 'wuguogushi', 'volume': 1, 'position': 1, 'title': '卷上 · 吴、南唐与两蜀记事', 'page': '五國故事/卷上', 'fixedRevisionId': 2516086, 'subjects': ['chai-rong', 'former-shu-han-zhao', 'former-shu-pan-zaiying', 'former-shu-wang-jian-xu-shunsheng', 'guo-wei', 'li-bian', 'li-cunxu', 'li-jing-southern-tang', 'li-siyuan', 'li-yan-youzhou', 'li-yu', 'meng-chang', 'meng-zhixiang', 'song-qiqiu', 'wang-jian-former-shu', 'wang-yan-former-shu', 'wu-yang-xingmi-wife-zhu', 'yang-longyan', 'yang-pu', 'yang-wo', 'yang-xingmi', 'zhu-wen'], 'sourceLocalSubjectsOnly': True, 'minimumCharacters': 6352, 'minimumBlocks': 40, 'sourceHeader': {'kind': 'wikisource-bibliographic-edition-v1', 'headerTitle': '五國故事卷上', 'headerAuthor': '作者：佚名\u3000北宋', 'headerEdition': '劍光閣鈔本開雕'}})
+SOUTHERN_TANG_COMPLETE_NOTES['wuguogushi-v001'] = ['本页完整保存所选卷的卷题、作者及版本题署、正文、夹注和卷末题记；原文字形、标点与块次保持。作者及版本栏为来源页面编排层。', '古籍原作属公版；维基文库整理文字依 CC BY-SA 4.0 署名并按相同方式共享。', '本卷来源父修订2516086及已保存渲染字节固定，所引模板及子页修订未逐一固定；版本栏题劍光閣鈔本開雕。卷下及订误不作为本卷正文补入。', '卷首帝号、亲属排行、任职、迁居及纪年异说保留各书文字；梦兆、童谣与史家按断分别标示，后出按语和同源引书不当作独立复证。人物仅据本卷封闭上下文归属，不用裸皇后、太后、王氏、张氏等全库自动匹配。']
 
 def main():
     # The physical archive keeps its historical path and all existing IDs.

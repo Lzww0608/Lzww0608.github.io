@@ -84,7 +84,26 @@
       ],
       "phase": "service",
       "precision": "month",
-      "sortOrder": 4
+      "sortOrder": 4,
+      "variants": [
+        {
+          "label": "五国故事概记安重诲用事而绝贡",
+          "sourceDate": "明宗时安重诲用事之后；本段无独年月",
+          "summary": "本书简记安重诲用事，孟知祥遂绝朝贡，继叙称帝。此为另源前缘，不用绝贡直接代替930年九月举兵，也不取消主证董璋先反、知祥翌日举兵的施事。",
+          "evidence": [
+            {
+              "chapterId": "wuguogushi-v001",
+              "paragraphId": "wuguogushi-v001-p38",
+              "originalRevision": 1,
+              "originalSha256": "075d095b2a6166340ec51580bb0b099cb227b185ac1e5be4f02cdb9a18aa65d3",
+              "excerpt": "及明宗時，安重誨用事，知祥乃絕朝貢，尋以長興五年，遂僭大號。"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "本源不记董璋，不能据省略断言董璋无作用；寻字只为相对叙次，不补确日。"
+      ]
     },
     {
       "id": "meng-zhixiang-unite-shu",
@@ -210,7 +229,33 @@
       ],
       "phase": "rule",
       "precision": "month",
-      "sortOrder": 7
+      "sortOrder": 7,
+      "variants": [
+        {
+          "label": "五国故事称长兴五年僭号",
+          "sourceDate": "长兴五年（本书原记）；无独月日",
+          "summary": "本书承明宗时安重诲用事、知祥绝贡之后，记寻以长兴五年僭大号。保存其原年号，与旧史应顺元年、新史明宗崩后明年闰正月称帝及四月改明德分别对读。",
+          "evidence": [
+            {
+              "chapterId": "wuguogushi-v001",
+              "paragraphId": "wuguogushi-v001-p38",
+              "originalRevision": 1,
+              "originalSha256": "075d095b2a6166340ec51580bb0b099cb227b185ac1e5be4f02cdb9a18aa65d3",
+              "excerpt": "及明宗時，安重誨用事，知祥乃絕朝貢，尋以長興五年，遂僭大號。"
+            },
+            {
+              "chapterId": "new-v64",
+              "paragraphId": "new-v64-p17",
+              "originalRevision": 1,
+              "originalSha256": "6330d8aba66de860baa0a20e77d95aac5d6d1cc208568b68ce0595fdba5d7400",
+              "excerpt": "四月，知祥改元曰明德。"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "不静改长兴五年为清泰或应顺；寻字不证明明宗仍在位时称帝，也不补本书独立月日。"
+      ]
     },
     {
       "id": "meng-zhixiang-mingde",
@@ -255,7 +300,33 @@
       ],
       "phase": "fall",
       "precision": "month",
-      "sortOrder": 9
+      "sortOrder": 9,
+      "variants": [
+        {
+          "label": "五国故事记称帝才七月、卷首文皇帝高祖",
+          "sourceDate": "称帝才七月而终；卷首庙谥无独授号日",
+          "summary": "正文称知祥称帝才七个月而终、昶继位；卷首作谥文皇帝、庙高祖。时长与旧主证七月卒的历月不混，简谥与新史长谥各存，不补册谥确日。",
+          "evidence": [
+            {
+              "chapterId": "wuguogushi-v001",
+              "paragraphId": "wuguogushi-v001-p16",
+              "originalRevision": 1,
+              "originalSha256": "52128d14ce8f2bbf591f9d953343860c95e74a1564dbb8dff44562138b7be707",
+              "excerpt": "先主知祥〈僞諡文皇帝，廟號高祖。〉"
+            },
+            {
+              "chapterId": "wuguogushi-v001",
+              "paragraphId": "wuguogushi-v001-p39",
+              "originalRevision": 1,
+              "originalSha256": "74783b5191b52d53af29ab67f474125dfb188f083c45ece787d4b71b9191861c",
+              "excerpt": "知祥僭號纔七月而終，其子昶嗣僞位。"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "本书才七月不替代旧史卒月或新史六月病中监国的记载，不据时长反推唯一生卒日。"
+      ]
     },
     {
       "id": "meng-zhixiang-early-jin",
@@ -326,7 +397,33 @@
       "yearRange": {
         "start": 925,
         "end": 926
-      }
+      },
+      "variants": [
+        {
+          "label": "五国故事记太原节度使走马镇蜀",
+          "sourceDate": "后唐平蜀之后；本段未独任命年月",
+          "summary": "本书称孟知祥为太原节度使，记后唐平蜀后命其走马入蜀镇抚。官称与旧太原尹、留守的官历分源保留；只补任镇叙述，不将到成都及助平康延孝的日期移作本书任命日。",
+          "evidence": [
+            {
+              "chapterId": "wuguogushi-v001",
+              "paragraphId": "wuguogushi-v001-p38",
+              "originalRevision": 1,
+              "originalSha256": "075d095b2a6166340ec51580bb0b099cb227b185ac1e5be4f02cdb9a18aa65d3",
+              "excerpt": "後唐旣平蜀土，乃以太原節度使孟知祥走馬入蜀以鎭撫之。"
+            },
+            {
+              "chapterId": "new-v64",
+              "paragraphId": "new-v64-p2",
+              "originalRevision": 1,
+              "originalSha256": "5bd8f6e1d7e78c7b180bdc4692c4ea34e403fda72f706d54ee06fc923d081c84",
+              "excerpt": "莊宗建號，以太原為北京，以知祥為太原尹、北京留守。"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "旧925—926范围、郭崇韬推荐与庄宗后来任命的先后保持；走马不补成具名战程或亲征。"
+      ]
     },
     {
       "id": "meng-zhixiang-refuse-tax",

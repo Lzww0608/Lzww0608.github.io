@@ -34,7 +34,7 @@ interface GraphLayout {
   nodes: PositionedNode[];
 }
 
-const kinds: readonly RelationshipKind[] = ['kinship', 'adoption', 'service', 'conflict', 'succession'];
+const kinds: readonly RelationshipKind[] = ['kinship', 'adoption', 'service', 'conflict', 'succession', 'comparison'];
 const nodeWidth = 116;
 const nodeHeight = 68;
 
@@ -52,7 +52,7 @@ function nodeLabel(node: RelationshipNode): string {
 
 export function isRelationshipDirected(relationship: Pick<PersonRelationship, 'kind' | 'label' | 'direction'>,
   from?: RelationshipNode, to?: RelationshipNode): boolean {
-  return relationship.direction !== 'undirected' && !isSourceRole(from) && !isSourceRole(to) && relationship.kind !== 'conflict'
+  return relationship.direction !== 'undirected' && !isSourceRole(from) && !isSourceRole(to) && relationship.kind !== 'conflict' && relationship.kind !== 'comparison'
     && !(relationship.kind === 'kinship' && /^(?:(?:同|异)[父母])*(?:兄弟|兄妹|[姊姐][弟妹])(?:$|[（(，,]|亲属)/.test(relationship.label))
     && !(relationship.kind === 'kinship' && relationship.label.includes('亲属'));
 }
@@ -253,8 +253,8 @@ export function PeopleRelationshipGraph({
               const labelX = 586;
               const labelY = neighbor.y + lane * 28;
               const hasDirection = directed(relationship);
-              return <g key={relationship.id} className={`relationship-edge kind-${relationship.kind}${activeRelationshipId === relationship.id ? ' is-active' : ''}`} role="button" tabIndex={0} aria-label={`${nodeLabel(from.node)}${hasDirection ? '指向' : '与'}${nodeLabel(to.node)}：${relationship.label}，查看原文依据`} onClick={() => activateRelationship(relationship.id)} onKeyDown={event => activateWithKeyboard(event, () => activateRelationship(relationship.id))}>
-                <title>{`${nodeLabel(from.node)} ${hasDirection ? '→' : '↔'} ${nodeLabel(to.node)}：${relationship.label}`}</title>
+              return <g key={relationship.id} className={`relationship-edge kind-${relationship.kind}${activeRelationshipId === relationship.id ? ' is-active' : ''}`} role="button" tabIndex={0} aria-label={`${relationship.kind === 'comparison' ? relationshipKindLabels.comparison + '：' : ''}${nodeLabel(from.node)}${hasDirection ? '指向' : '与'}${nodeLabel(to.node)}：${relationship.label}，查看原文依据`} onClick={() => activateRelationship(relationship.id)} onKeyDown={event => activateWithKeyboard(event, () => activateRelationship(relationship.id))}>
+                <title>{`${relationship.kind === 'comparison' ? relationshipKindLabels.comparison + '：' : ''}${nodeLabel(from.node)} ${hasDirection ? '→' : '↔'} ${nodeLabel(to.node)}：${relationship.label}`}</title>
                 <rect x={(from.x + to.x) / 2 - 6} y={(from.y + to.y) / 2 + lane * 7 - 6} width="12" height="12" fill="transparent" pointerEvents="none" aria-hidden="true" />
                 <path className="relationship-edge-line" d={d} markerEnd={hasDirection ? `url(#${elementId}-arrow-${relationship.kind})` : undefined} aria-hidden="true" />
                 <path className="relationship-edge-target" d={d} aria-hidden="true" />
@@ -273,7 +273,7 @@ export function PeopleRelationshipGraph({
             })}
           </svg>
         </div>
-        <figcaption id={`${elementId}-diagram-help`}>{sourceRoleContext ? '只展示当前条目与直接联系，可在图内滚动查看。来源角色按史料称谓列出，同异未定；与其相关的连线使用无箭头形式，具体含义以关系标签和原文依据为准。宫职名单中的联系不表示君主亲自任命或任职起始。其他人物关系的箭头按祖辈、父辈、养育者、主将、施予者或前帝指向相关人物；一般往来由行为发出者指向对象，具体含义以关系标签和原文依据为准。给养表示施予者到受惠者，不表示任职或部属。兄弟姊妹、冲突和泛称亲属使用无箭头连线。明确为对等合作的往来也使用无箭头连线。虚线框包括来源角色和关联人物，位置不表示排行。' : '只展示已选人物与直接相关人物，可在图内滚动查看。箭头按祖辈、父辈、养育者、主将、施予者或前帝指向相关人物；一般往来由行为发出者指向对象，具体含义以关系标签和原文依据为准。给养表示施予者到受惠者，不表示任职或部属。兄弟姊妹、冲突和泛称亲属使用无箭头连线；泛亲属连线不表示辈分。明确为对等合作的往来也使用无箭头连线。虚线框为关联人物，当前没有独立传记。位置不表示排行。'}</figcaption>
+        <figcaption id={`${elementId}-diagram-help`}>{sourceRoleContext ? '只展示当前条目与直接联系，可在图内滚动查看。来源角色按史料称谓列出，同异未定；与其相关的连线使用无箭头形式，具体含义以关系标签和原文依据为准。宫职名单中的联系不表示君主亲自任命或任职起始。其他人物关系的箭头按祖辈、父辈、养育者、主将、施予者或前帝指向相关人物；一般往来由行为发出者指向对象，具体含义以关系标签和原文依据为准。给养表示施予者到受惠者，不表示任职或部属。兄弟姊妹、冲突和泛称亲属使用无箭头连线。明确为对等合作的往来也使用无箭头连线。虚线框包括来源角色和关联人物，位置不表示排行。' : '只展示已选人物与直接相关人物，可在图内滚动查看。箭头按祖辈、父辈、养育者、主将、施予者或前帝指向相关人物；一般往来由行为发出者指向对象，具体含义以关系标签和原文依据为准。给养表示施予者到受惠者，不表示任职或部属。兄弟姊妹、冲突和泛称亲属使用无箭头连线；泛亲属连线不表示辈分。明确为对等合作的往来也使用无箭头连线。虚线框为关联人物，当前没有独立传记。位置不表示排行。'}{allRelationships.some(relationship => relationship.kind === 'comparison') && ' 身份与称谓对读只并列史料称谓，同异未定，不表示已确认的亲属关系或不同自然人。'}</figcaption>
       </figure>
 
       <section className="relationship-evidence" aria-labelledby={`${elementId}-evidence-title`}>
@@ -281,7 +281,7 @@ export function PeopleRelationshipGraph({
         <div className="relationship-script-status" role="status">{originalScript.pending && '正在准备简体引文…'}{originalScript.error && <><span>简体转换暂不可用，当前显示繁体原文。</span> <button type="button" onClick={originalScript.retry}>重试转换</button></>}</div>
         {relationships.length ? <ul className="relationship-list">
           {displayedRelationships.map(relationship => <li key={relationship.id} id={`${elementId}-relation-${relationship.id}`} className={`relationship-list-item kind-${relationship.kind}${activeRelationshipId === relationship.id ? ' is-active' : ''}`}>
-            <div className="relationship-list-heading"><span className="relationship-kind-label">{sourceRoleConnection(relationship) ? '来源记载' : relationshipKindLabels[relationship.kind]}</span><div>{personLink(relationship.from)}<span className="relationship-direction" aria-hidden="true">{directed(relationship) ? '→' : '↔'}</span>{personLink(relationship.to)}</div></div>
+            <div className="relationship-list-heading"><span className="relationship-kind-label">{relationship.kind === 'comparison' ? relationshipKindLabels.comparison : sourceRoleConnection(relationship) ? '来源记载' : relationshipKindLabels[relationship.kind]}</span><div>{personLink(relationship.from)}<span className="relationship-direction" aria-hidden="true">{directed(relationship) ? '→' : '↔'}</span>{personLink(relationship.to)}</div></div>
             <p className="relationship-label">{relationship.label}</p>
             {relationship.note && <p className="relationship-note">{relationship.note}</p>}
             <button type="button" id={`${elementId}-evidence-toggle-${relationship.id}`} className="relationship-evidence-toggle" aria-expanded={expandedEvidence.has(relationship.id)} aria-controls={`${elementId}-sources-${relationship.id}`} onClick={() => toggleEvidence(relationship.id)}>{expandedEvidence.has(relationship.id) ? '收起原文依据' : `原文依据（${relationship.sources.length}）`}<span aria-hidden="true">{expandedEvidence.has(relationship.id) ? '−' : '＋'}</span></button>

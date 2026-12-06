@@ -38,6 +38,7 @@
 .kind-service { --relationship-color: var(--relation-service); --relationship-dash: 2 4; }
 .kind-conflict { --relationship-color: var(--relation-conflict); --relationship-dash: 12 4 2 4; }
 .kind-succession { --relationship-color: var(--relation-succession); --relationship-dash: 5 3; }
+.kind-comparison { --relationship-color: var(--muted); --relationship-dash: 3 3 9 3; }
 .relationship-kind-choice path { stroke: var(--relationship-color); stroke-dasharray: var(--relationship-dash); }
 
 .relationship-context { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 25px 0 19px; }

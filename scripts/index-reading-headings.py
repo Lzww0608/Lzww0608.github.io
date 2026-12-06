@@ -66,6 +66,23 @@ def marked_titles(html, book_id):
     return titles
 
 
+def fixed_source_paragraph_heading(chapter_id, paragraph):
+    # Standalone captions in this fixed source are <p> elements. Bind them to
+    # their exact original and position; similar prose must keep paragraph style.
+    if chapter_id != 'wuguogushi-v001' or paragraph.get('revision') != 1:
+        return None
+    titles = {
+        'wuguogushi-v001-p1': (2, '五國故事卷上'),
+        'wuguogushi-v001-p4': (3, '僞吳楊氏'),
+        'wuguogushi-v001-p9': (3, '僞唐李氏'),
+        'wuguogushi-v001-p12': (3, '前蜀王氏'),
+        'wuguogushi-v001-p15': (3, '後蜀孟氏'),
+        'wuguogushi-v001-p40': (2, '《五國故事》卷上'),
+    }
+    selected = titles.get(paragraph.get('id'))
+    return selected[0] if selected and paragraph.get('original') == selected[1] else None
+
+
 def build_index():
     root = ROOT / 'content/five-dynasties'
     catalog = json.loads((root / 'catalog.json').read_text(encoding='utf-8'))
@@ -81,6 +98,9 @@ def build_index():
             raise ValueError(f'Source blocks no longer match archived originals: {chapter_id}')
         for paragraph, (text, tag) in zip(chapter['paragraphs'], blocks):
             level = heading_level(tag, text, summary['bookId'])
+            fixed_level = fixed_source_paragraph_heading(chapter_id, paragraph)
+            if fixed_level is not None:
+                level = fixed_level
             if text in titles:
                 level = 2 if re.fullmatch(r'(?:北夢瑣言|資治通鑑考異)卷[一二三四五六七八九十]+', text) else 3
             # Fixed new volume: complete standalone source titles, including attached captions.

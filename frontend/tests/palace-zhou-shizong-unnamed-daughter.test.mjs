@@ -57,6 +57,22 @@ test('one real court-mourning occurrence has no asserted death day and preserves
  assert.deepEqual([added.year,added.precision,added.sourceDate,added.evidence],[event.year,event.precision,event.sourceDate,event.evidence]);
  const oldSorts={'chai-rong-second-fu-and-sons':89,'chai-rong-zhao-dianjian':90,'chai-rong-death':91,'chai-rong-posthumous-title-burial':92};
  const restored=structuredClone(man);restored.events=restored.events.filter(e=>e.id!==added.id);
+ // H135 adds exactly three source variants and four notes. Check their final
+ // objects, then reconstruct the prior release without weakening its 96-event hash.
+ const wuguoAppends=[
+  {id:'chai-rong-accession',before:'de665b399c986e4c47ed6637dd618f04296626b316b2c39e3bcbb3b0d3e7d5ac',after:'892895533f17b11c9e18b3718c51562b8d4fce2c46e19978dc535ce83c174058',variant:'a3ef64f6fee148690a8b020745cece411291c0519e7fe317f1f76d1508b8a8bd',notes:['新源的俄而不补作乙未或丙申；旧史即位日与考异宣制、即位之别保持。']},
+  {id:'chai-rong-first-south-personal',before:'509282c19434091298267d397b1cc23e290842aee349013d9fc2181e4429ff66',after:'d9a75fc561e246178715b571822244dcd6cda22972e4c9b4227ad55bf1d37258',variant:'5202ad8ddf0a98be1c784ea88dd7d1642fcdf3da420cb22c091a28113e9f3f66',notes:['新书不明浮桥名称与渡淮日期，不能把正阳、下蔡与此桥唯一合一；主条956年正月不转作该书独立月证。作者责周宗贪黩破国是本书评语。','新源28另叙李氏因世宗渡淮而急使人害海陵杨氏族人，施事是李氏，不改作柴荣下令，亦不与杨溥本人结局合并。']},
+  {id:'chai-rong-reinforce-yangzhou',before:'cdb9e8b9b2ab889124cea85073f5fc0ba3e229ac211ccbe27b83d9d28286c0f4',after:'834e484a71811be7430614a8b208e3e27ac48e5f8bcca569b67f1186b0f74b73',variant:'462f540fc6aef38004330891732307430c4fac934be36272c9d98ef27953a134',notes:['本书白重遇不凭名字相近并为白延遇；无独立四月，不把入城戢兵、驰援扬州和六合作同一天。']},
+ ];
+ for(const change of wuguoAppends){
+  const current=restored.events.find(e=>e.id===change.id);assert.ok(current);
+  assert.equal(objectSha(current),change.after,'exact H135 event with original fields and reviewed appends');
+  assert.equal(objectSha(current.variants.at(-1)),change.variant);
+  assert.ok(current.variants.at(-1).evidence.some(e=>e.chapterId==='wuguogushi-v001'));
+  current.variants.pop();if(!current.variants.length)delete current.variants;
+  assert.deepEqual(current.notes.splice(-change.notes.length),change.notes);if(!current.notes.length)delete current.notes;
+  assert.equal(objectSha(current),change.before,'only exact H135 appends removed');
+ }
  // The later complete Southern Tang annal adds one precisely reviewed source variant.
  // Remove only that exact object when reconstructing the earlier release's document.
  const chuzhou=restored.events.find(e=>e.id==='chai-rong-chuzhou-capture');

@@ -25,7 +25,7 @@
     {
       "id": "wu-yang-xingmi-wife-zhu-support-and-summon",
       "title": "扶掖行密并召朱延寿",
-      "summary": "杨行密装作眼病、故意撞柱倒下，朱夫人扶掖；他表示要托付朱延寿，她欣喜，急召弟弟来。谋划与伪装的施事是杨行密。",
+      "summary": "杨行密装作眼病、故意撞柱倒下，朱夫人扶掖；他表示要托付朱延寿，她欣喜，急召朱延寿来。谋划与伪装的施事是杨行密。",
       "year": null,
       "sortOrder": 2,
       "sourceDate": "田頵、安仁义谋叛时；本段未系确年",
@@ -56,11 +56,34 @@
       ],
       "notes": [
         "十国春秋卷13另载扶掖与遣婢报信；与同书卷4不计独立复证。未名婢女不与朱夫人合并。"
+      ],
+      "variants": [
+        {
+          "label": "《五国故事》称妻兄，亲自发书召来",
+          "sourceDate": "本书未独记年月；假目疾叙为三年，不倒推起止日",
+          "summary": "本书称朱延寿为杨行密妻兄，妻信其眼疾并亲自写信召延寿；新史则称延寿为朱氏弟，排行分源。受假盲欺骗发书不表示她知情参与杀害亲属。",
+          "evidence": [
+            {
+              "chapterId": "wuguogushi-v001",
+              "paragraphId": "wuguogushi-v001-p18",
+              "originalRevision": 1,
+              "originalSha256": "706f3ae5db9c0f2f9747b975264b41e11cc7378531527a72dae52712df124d11",
+              "excerpt": "行密之妻兄朱延壽，始爲行密稱薦，旋至壽州節帥。而延壽潛以宗姓通於梁祖，將規淮甸。行密乃謀去之，且慮召之不至，遂詐爲目疾，凡三年。其妻旦夕視其動靜，以爲信。至於私於𨽻僕，悉避餘人，唯不避行密。密一日謂其妻曰：「吾目疾不瘳矣。諸兒且不克省軍府之事，當屬於舅。汝宜召之。」其妻自以書召延壽。"
+            },
+            {
+              "chapterId": "new-v61",
+              "paragraphId": "new-v61-p12",
+              "originalRevision": 1,
+              "originalSha256": "2f65dbb390403c19baa029d7a226055d5cb57e9fece642e3711d94dbe60e682f",
+              "excerpt": "延壽者，行密夫人朱氏之弟也。"
+            }
+          ]
+        }
       ]
     },
     {
       "id": "wu-yang-xingmi-wife-zhu-expelled",
-      "title": "弟被杀后遭逐出",
+      "title": "朱延寿被杀后遭逐出",
       "summary": "朱延寿到寝门被杨行密刺杀，朱夫人随之被逐出；《新五代史》另记“出朱夫人以嫁之”。",
       "year": null,
       "sortOrder": 3,
@@ -96,6 +119,27 @@
           "sourceDate": "延寿至寝门被杀后",
           "summary": "新史叙为将朱夫人逐出，使她另嫁；未载改嫁对象或之后结局。",
           "evidence": [
+            {
+              "chapterId": "new-v61",
+              "paragraphId": "new-v61-p12",
+              "originalRevision": 1,
+              "originalSha256": "2f65dbb390403c19baa029d7a226055d5cb57e9fece642e3711d94dbe60e682f",
+              "excerpt": "夫人喜，急召延壽，延壽至，行密迎之寢門，刺殺之，出朱夫人以嫁之。"
+            }
+          ]
+        },
+        {
+          "label": "《五国故事》记正厅执杀、废妻",
+          "sourceDate": "延寿到来后；未独记年月日",
+          "summary": "本书叙杨行密在正厅接见延寿，令勇士执杀，随后废妻，未在此处明记改嫁；新史寝门刺杀、使朱氏改嫁之说另存。",
+          "evidence": [
+            {
+              "chapterId": "wuguogushi-v001",
+              "paragraphId": "wuguogushi-v001-p18",
+              "originalRevision": 1,
+              "originalSha256": "706f3ae5db9c0f2f9747b975264b41e11cc7378531527a72dae52712df124d11",
+              "excerpt": "旣至，行密處正廳，潛兵以見之，俄而開目，曰：「數年不見舅，今旦果相覩。」延壽惶駭。遂叱勇士執而殺之，仍廢其妻焉。"
+            },
             {
               "chapterId": "new-v61",
               "paragraphId": "new-v61-p12",

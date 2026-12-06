@@ -1575,7 +1575,26 @@
       ],
       "sortOrder": 51,
       "phase": "rule",
-      "precision": "day"
+      "precision": "day",
+      "variants": [
+        {
+          "label": "五国故事记太祖南郊改显德",
+          "sourceDate": "周太祖南郊；本段未独记年月日",
+          "summary": "本书记周太祖南郊改元显德，世宗随后沿用其号。保留周太祖施事及年号先后，不以此前狂人谶语推出改元确日。",
+          "evidence": [
+            {
+              "chapterId": "wuguogushi-v001",
+              "paragraphId": "wuguogushi-v001-p31",
+              "originalRevision": 1,
+              "originalSha256": "73d86e8c26d42353dacc08683e05debf95d65288c9f70ff918dfbfaf1d89ecfb",
+              "excerpt": "俄而周太祖南郊，改元顯德。世宗襲位，因仍其號。"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "本书没有受尊号、护陵等新证；旧显德元年正月丙子的日期仍依据原主证。"
+      ]
     },
     {
       "id": "guo-wei-chai-military-command",

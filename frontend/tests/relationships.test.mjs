@@ -637,3 +637,42 @@ test('one explicit peer rule reaches SVG markers, titles, accessible wording and
     }
   }
 });
+
+test('identity comparisons reach both endpoints under their own filter without becoming kinship', () => {
+  const comparison = { id: 'fixture-identity-comparison', from: 'fixture-a', to: 'fixture-b',
+    kind: 'comparison', label: '同异未定', note: '仅比较两条来源身份，不证明为两人或具有亲属关系。', sources: [] };
+  const parent = { ...fixtureEdge('fixture-actual-parent', 'fixture-a', 'fixture-c', 'kinship'), label: '母子' };
+  for (const endpoint of ['fixture-a', 'fixture-b']) {
+    const graph = getRelationshipNeighborhood(endpoint, fixtureNodes, [comparison, parent], ['comparison']);
+    assert.deepEqual(graph.nodes.map(node => node.id), ['fixture-a', 'fixture-b']);
+    assert.deepEqual(graph.relationships.map(edge => edge.id), ['fixture-identity-comparison']);
+    assert.equal(graph.relationships[0], comparison);
+    assert.ok(!getRelationshipNeighborhood(endpoint, fixtureNodes, [comparison, parent], ['kinship'])
+      .relationships.some(edge => edge.id === comparison.id));
+  }
+});
+
+test('actual identity-comparison paths stay undirected, labelled and independently removable at either endpoint', () => {
+  const actor = { id: 'fixture-compared-a', name: '来源婚家甲', dynasty: '吴', role: '测试人物', aliases: '', intro: '' };
+  const peer = { id: 'fixture-compared-b', name: '来源婚家乙', external: true, group: '吴相关', note: '仅供渲染回归的临时条目。' };
+  const comparison = { id: 'fixture-compared-fact', from: actor.id, to: peer.id,
+    kind: 'comparison', label: '同异未定', note: '史料称谓并列，不表示已确认的亲属或不同自然人。', sources: sourceRoleEdge.sources };
+  for (const selectedPersonId of [actor.id, peer.id]) {
+    const graph = sourceRoleGraph({ selectedPersonId, people: [actor], sourceRole: peer, sourceEdge: comparison });
+    let elements = graph.render();
+    const edge = elements.find(e => e.key === comparison.id && e.props?.className === 'relationship-edge kind-comparison');
+    assert.ok(edge, selectedPersonId + ': visible comparison');
+    assert.equal(graphElements(edge).find(e => e.props?.className === 'relationship-edge-line').props.markerEnd, undefined);
+    assert.doesNotMatch(edge.props['aria-label'], /指向/);
+    assert.match(edge.props['aria-label'], /身份与称谓对读/);
+    assert.match(graphText(graphElements(edge).find(e => e.type === 'title')), /↔/);
+    const card = elements.find(e => e.key === comparison.id && e.props?.className === 'relationship-list-item kind-comparison');
+    assert.equal(graphText(graphElements(card).find(e => e.props?.className === 'relationship-kind-label')), '身份与称谓对读');
+    assert.match(graphText(elements.find(e => e.type === 'figcaption')), /同异未定/);
+    const filter = elements.find(e => e.type === 'button' && e.props?.className === 'relationship-kind-choice kind-comparison');
+    assert.ok(filter); assert.equal(filter.props['aria-pressed'], true);
+    filter.props.onClick(); elements = graph.render();
+    assert.equal(elements.some(e => e.key === comparison.id && e.props?.className === 'relationship-edge kind-comparison'), false);
+    assert.match(graphText(elements.find(e => e.props?.className === 'relationship-empty')), /所选类别没有关系/);
+  }
+});

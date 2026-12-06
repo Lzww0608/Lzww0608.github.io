@@ -1,0 +1,54 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { libraryBooks, libraryChapters, chapterRoute, resolveReadingRoute, personSourcesRoute } from '../src/library.ts';
+import { parseReadingShelfRoute, validShelfParagraph, readingShelfEra } from '../src/reading-shelf-schema.ts';
+import { ownerReviewRoute } from '../src/owner-review-route.ts';
+import { loadLibrary } from '../../content/library.mjs';
+
+test('registered new source exposes exactly its whole upper volume and fixed provenance', () => {
+  const books = libraryBooks.filter(book => book.id === 'wuguogushi');
+  assert.equal(books.length, 1);
+  assert.equal(books[0].defaultChapter, 'wuguogushi-v001');
+  assert.equal(books[0].url, 'https://zh.wikisource.org/wiki/' + encodeURIComponent('五國故事'));
+  const validatedLibrary = loadLibrary();
+  assert.deepEqual(validatedLibrary.catalog.books.find(book => book.id === 'wuguogushi'), books[0]);
+  assert.equal(validatedLibrary.chapters.find(chapter => chapter.id === 'wuguogushi-v001').paragraphs.length, 40);
+  const chapters = libraryChapters.filter(chapter => chapter.bookId === 'wuguogushi');
+  assert.equal(chapters.length, 1);
+  assert.equal(chapters[0].paragraphCount, 40);
+  assert.equal(chapters[0].provenance.revisionId, 2516086);
+  const file = new URL('../../content/five-dynasties/chapters/wuguogushi-v001.json', import.meta.url);
+  const bytes = readFileSync(file);
+  const chapter = JSON.parse(bytes);
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), chapters[0].provenance.chapterSha256);
+  assert.equal(chapter.paragraphs.length, 40);
+  assert.equal(chapter.paragraphs[0].original, '五國故事卷上');
+  assert.equal(chapter.paragraphs[2].original, '劍光閣鈔本開雕');
+  assert.equal(chapter.paragraphs.at(-1).original, '《五國故事》卷上');
+});
+
+test('new volume routes keep search, exact paragraph, bounded return and bookmark identity', () => {
+  const chapter = libraryChapters.find(value => value.id === 'wuguogushi-v001');
+  assert.ok(chapter);
+  const returnTo = personSourcesRoute('li-bian', 'wuguogushi', { query: '知誥', field: 'original' });
+  const route = chapterRoute(chapter, { query: '知誥', field: 'original', paragraphId: 'wuguogushi-v001-p40', returnTo });
+  const reading = resolveReadingRoute(route);
+  assert.equal(reading.chapter.id, chapter.id);
+  assert.equal(reading.book.id, 'wuguogushi');
+  assert.equal(reading.focusParagraphId, 'wuguogushi-v001-p40');
+  assert.equal(reading.returnTo, returnTo);
+  assert.deepEqual(reading.search, { query: '知誥', field: 'original' });
+  const shelf = parseReadingShelfRoute(route, true);
+  assert.equal(shelf.chapterId, chapter.id);
+  assert.equal(shelf.targetId, 'wuguogushi-v001-p40');
+  assert.ok(!shelf.route.includes('return='));
+  assert.equal(readingShelfEra(shelf), 'five-dynasties');
+  assert.equal(validShelfParagraph(chapter.id, 'wuguogushi-v001-p40'), true);
+  assert.equal(validShelfParagraph(chapter.id, 'wuguogushi-v001-p41'), false);
+  assert.equal(parseReadingShelfRoute('read-wuguogushi/wuguogushi-v001?paragraph=wuguogushi-v001-p41'), null);
+  assert.equal(resolveReadingRoute('read-wuguogushi/wuguogushi-v002'), null);
+  const owner = ownerReviewRoute({ personId: 'li-bian', bookId: 'wuguogushi', status: 'retained', category: 'translation', offset: 50 });
+  assert.equal(resolveReadingRoute(chapterRoute(chapter, { query: '', field: 'both', returnTo: owner })).returnTo, owner);
+});
